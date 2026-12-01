@@ -85,7 +85,7 @@ def page(guides=False):
 @font-face{{font-family:'Poppins';font-weight:900;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Black.ttf)}}
 @page{{size:600mm 240mm;margin:0}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-html{{background:{DK}}}html,body{{width:{W}px;height:{H}px}}
+html{{background:{DK}}}html,body{{width:{W}px;height:{H}px;overflow:hidden;margin:0}}
 body{{position:relative;overflow:hidden;font-family:Cairo;color:#fff;
 background:radial-gradient(ellipse 2600px 1300px at 50% 18%,#9A1460 0%,rgba(154,20,96,0) 70%),linear-gradient(180deg,{M} 0%,#650638 55%,{DK} 100%);background-repeat:no-repeat}}
 .c{{position:absolute;left:0;right:0;text-align:center}}
@@ -128,7 +128,7 @@ background:radial-gradient(ellipse 2600px 1300px at 50% 18%,#9A1460 0%,rgba(154,
 def run(html, name, pdf=False, guides=False):
     p = D + name + '.html'; open(p, 'w').write(html)
     if pdf:
-        js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{p}');await p.waitForTimeout(1200);await p.pdf({{path:'{D}{name}.pdf',width:'600mm',height:'240mm',printBackground:true,scale:{600/(W*25.4/96):.6f},pageRanges:'1'}});await b.close();}})()"
+        js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{p}');await p.addStyleTag({{content:'html{{zoom:{600/(W*25.4/96):.7f}}}'}});await p.waitForTimeout(1200);await p.pdf({{path:'{D}{name}.pdf',width:'600mm',height:'240mm',printBackground:true,pageRanges:'1'}});await b.close();}})()"
     else:
         js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:{W},height:{H}}},deviceScaleFactor:0.4}});await p.goto('file://{p}');await p.waitForTimeout(1200);await p.screenshot({{path:'{D}{name}.png'}});await b.close();}})()"
     subprocess.run(['node', '-e', js], check=True, cwd='/home/claude/974-social')

@@ -29,8 +29,8 @@ def page():
 <div class="abs" style="left:60px;right:60px;top:1048px;height:16px;border-radius:3px;background:linear-gradient(180deg,#E6E8EA 0%,#9EA3A8 45%,#5E6368 100%);box-shadow:0 18px 30px rgba(0,0,0,.55)"></div>
 <div class="abs" style="left:90px;right:90px;top:1210px;display:flex;align-items:center;gap:22px;direction:rtl">
   <svg width="54" height="70" viewBox="0 0 24 31"><path d="M12 0C5.4 0 0 5.3 0 11.8 0 20.6 12 31 12 31s12-10.4 12-19.2C24 5.3 18.6 0 12 0z" fill="{M}"/><circle cx="12" cy="11.6" r="4.6" fill="#EDEDE8"/></svg>
-  <div><div class="ar" style="color:#EDEDE8;font-weight:900;font-size:44px;line-height:1.2">قبل طعس التوقيع</div>
-  <div class="eb" style="font-size:20px;letter-spacing:5px;direction:ltr;text-align:right;margin-top:6px">THE EDITION · DOHA</div></div></div>
+  <div><div class="ar" style="color:#EDEDE8;font-weight:900;font-size:44px;line-height:1.2">سيلين · قبل طعس التوقيع</div>
+  <div class="eb" style="font-size:20px;letter-spacing:5px;direction:ltr;text-align:right;margin-top:6px">THE EDITION · SEALINE</div></div></div>
 <div class="abs" style="left:90px;right:90px;top:1390px;height:2px;background:#4A4D52"></div>
 <div class="abs" style="left:90px;right:90px;top:1414px;display:flex;justify-content:space-between;align-items:center">
   <span style="font-family:Poppins;font-weight:600;font-size:24px;color:#C9CCD0">Follow 974 · @974.group</span><span class="mono">03 / 12</span></div>'''

@@ -1,0 +1,61 @@
+# Apple Watch loops — new colours (PI 20261110), 3 posts, 3 Dec 2026.
+import sys, os
+sys.path.insert(0,'/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); import gen as G
+D=os.path.dirname(os.path.abspath(__file__)); C=D+'/cut/'; G.OUT=D+'/out'; os.makedirs(G.OUT,exist_ok=True)
+SH='filter:drop-shadow(0 22px 22px rgba(0,0,0,.28))'
+def cell(f,name,w,col):
+    return f'<div style="display:flex;flex-direction:column;align-items:center"><img src="file://{C}{f}.png" style="width:{w}px;{SH}"><div class="en nm" style="color:{col}">{name}</div></div>'
+def head(ink,acc,eb,t1,t2,sub,logo):
+    return f'''<img class="abs" src="file://{logo}" style="left:48px;top:46px;height:46px">
+<div class="abs en" style="right:48px;top:58px;font-weight:700;font-size:16px;letter-spacing:5px;color:{acc}">{eb}</div>
+<div class="abs ar" style="left:48px;right:48px;top:118px;color:{ink}">
+  <div style="font-weight:900;font-size:70px;line-height:1.08">{t1} <span style="color:{acc}">{t2}</span></div>
+  <div style="font-weight:700;font-size:26px;opacity:.78;margin-top:8px">{sub}</div></div>'''
+def foot(ink,price,was,ctabg,ctaink,top=1085):
+    return f'''<div class="abs" style="right:48px;left:48px;top:{top}px;display:flex;align-items:center;justify-content:space-between;direction:rtl;color:{ink}">
+  <div style="font-weight:900;font-size:30px"><span class="en" style="font-size:80px">{price}</span> ر.ق <s class="en" style="font-size:30px;opacity:.5;margin-right:8px">{was}</s></div>
+  {G.cta('اختار لونك',ctabg,ctaink)}</div>'''
+EX=G.CTA_CSS+'.nm{font-weight:700;font-size:15px;letter-spacing:4px;text-transform:uppercase;margin-top:12px}'
+
+def alpine():
+    ink='#3B2A1A'; acc='#9A5B2E'
+    g=''.join(cell(f'alpine-{k}',n,300,acc) for k,n in [('light-blue','Light blue'),('burgundy','Burgundy'),('desert','Desert'),('dark-olive','Dark olive')])
+    body=f'''<div class="abs" style="inset:0;background:linear-gradient(165deg,#F6EEE2 0%,#EAD9BF 60%,#DCC29C 100%)"></div><!--/bk-->
+{head(ink,acc,'ALPINE LOOP · NEW','ألوان Alpine','الجديدة','4 ألوان · ماسك ستيل أو أسود · مقاس 44/45/46/49mm',G.LB)}
+<div class="abs" style="left:150px;right:150px;top:285px;display:grid;grid-template-columns:1fr 1fr;row-gap:22px;justify-items:center">{g}</div>
+{foot(ink,'79','99','#3B2A1A','#fff',1105)}'''
+    return G.doc('#EAD9BF',ink,body,extra=EX)
+
+def ocean():
+    ink='#fff'; acc='#9FD3DE'
+    def pair(c,cn,x,y,lx):
+        return f'''<div class="abs" style="left:{x}px;top:{y}px;display:flex;gap:20px">{cell(f'ocean-{c}-nat','Steel',300,acc)}{cell(f'ocean-{c}-blk','Black',300,acc)}</div>
+<div class="abs ar" style="left:{lx}px;top:{y+130}px;width:330px;color:#fff;text-align:center"><div style="font-weight:900;font-size:44px">{cn}</div><div class="en" style="font-weight:700;font-size:15px;letter-spacing:4px;color:{acc};margin-top:4px">STEEL / BLACK BUCKLE</div></div>'''
+    body=f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 50% 20%,#2F4A55 0%,#16252C 60%,#0D171C 100%)"></div><!--/bk-->
+{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','بلونين جديدة','أسود شفاف ورمادي شفاف · ماسك ستيل أو أسود · اسبح فيه',G.LW)}
+{pair('grey','رمادي شفاف',420,280,48)}
+{pair('black','أسود شفاف',40,660,700)}
+{foot(ink,'59','79','#9FD3DE','#0D171C',1085)}'''
+    ex=EX+'.tg{border:1.5px solid rgba(159,211,222,.5);border-radius:30px;padding:4px 18px 7px;font-weight:800;font-size:22px;color:#fff}'
+    return G.doc('#16252C',ink,body,pf_ink='#fff',extra=ex)
+
+def trail():
+    ink='#2A0618'; acc='#720842'
+    cols=[('charcoal','Black charcoal'),('burgundy','Burgundy'),('sand','Sand')]
+    def row(sfx): return ''.join(f'<img src="file://{C}trail-{k}-{sfx}.png" style="width:290px;{SH}">' for k,n in cols)
+    names=''.join(f'<div class="en nm" style="color:{acc};width:290px;text-align:center">{n}</div>' for k,n in cols)
+    body=f'''<div class="abs" style="inset:0;background:#F4F1F2"></div>
+<div class="abs" style="left:0;right:0;top:300px;height:380px;background:#EADCE3"></div><!--/bk-->
+{head(ink,acc,'TRAIL LOOP · NEW','<bdi dir="ltr">Trail Loop</bdi> بـ','<bdi dir="ltr">3</bdi> ألوان جديدة','موصل ستيل أو أسود · مقاس 44/45/46/49mm',G.LB)}
+<div class="abs ar" style="right:48px;top:300px;font-weight:800;font-size:20px;color:{acc}">موصل ستيل</div>
+<div class="abs" style="left:40px;right:40px;top:330px;display:flex;justify-content:space-between">{row('nat')}</div>
+<div class="abs ar" style="right:48px;top:690px;font-weight:800;font-size:20px;color:{acc}">موصل أسود</div>
+<div class="abs" style="left:40px;right:40px;top:720px;display:flex;justify-content:space-between">{row('blk')}</div>
+<div class="abs" style="left:40px;right:40px;top:1060px;display:flex;justify-content:space-between">{names}</div>
+{foot(ink,'79','99','#720842','#fff',1110)}'''
+    return G.doc('#F4F1F2',ink,body,extra=EX)
+
+if __name__=='__main__':
+    F={'alpine':alpine,'ocean':ocean,'trail':trail}
+    for k in (sys.argv[1:] or F):
+        G.STORY=False; G.shot(f'974-apple-{k}-post',F[k]())

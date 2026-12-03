@@ -55,7 +55,7 @@ def trail():
 {foot(ink,'79','99','#720842','#fff',1110)}'''
     return G.doc('#F4F1F2',ink,body,extra=EX)
 
-if __name__=='__main__':
+if __name__=='__main__' and not os.environ.get('STORIES'):
     F={'alpine':alpine,'ocean':ocean,'trail':trail}
     for k in ([a for a in sys.argv[1:] if a!='stories'] or ([] if 'stories' in sys.argv else F)):
         G.STORY=False; G.shot(f'974-apple-{k}-post',F[k]())
@@ -93,5 +93,38 @@ def trail_s():
 {cas}{foot(ink,'79','99','#720842','#fff',1165)}'''
     return G.doc('#F4F1F2',ink,body,extra=EX)
 if __name__=='__main__' and 'stories' in sys.argv:
+    for k,f in {'alpine':alpine_s,'ocean':ocean_s,'trail':trail_s}.items():
+        G.STORY=True; G.shot(f'974-apple-{k}-story',f(),1920)
+
+# ---------- stories: flat straps, inverted palettes ----------
+def straps(items,h,gap,ink,acc,top=300):
+    cells=''.join(f'<div style="display:flex;flex-direction:column;align-items:center"><img src="file://{C}s-{k}.png" style="height:{h}px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.30))"><div class="en nm" style="color:{acc};text-align:center;line-height:1.5">{n}</div></div>' for k,n in items)
+    return f'<div class="abs" style="left:30px;right:30px;top:{top}px;display:flex;justify-content:center;gap:{gap}px;direction:ltr">{cells}</div>'
+def alpine_s():
+    ink='#F6EEE2'; acc='#DCC29C'
+    body=f'''<div class="abs" style="inset:0;background:linear-gradient(170deg,#4A3624 0%,#2E2116 60%,#1E150D 100%)"></div><!--/bk-->
+{head(ink,acc,'ALPINE LOOP · NEW','ألوان','<bdi dir="ltr">Alpine</bdi> الجديدة','4 ألوان · ماسك ستيل أو أسود',G.LW)}
+{straps([('alpine-light-blue','Light<br>blue'),('alpine-burgundy','Burgundy'),('alpine-desert','Desert'),('alpine-dark-olive','Dark<br>olive')],720,70,ink,acc)}
+{foot(ink,'79','99','#DCC29C','#1E150D',1170)}'''
+    return G.doc('#2E2116',ink,body,pf_ink='#fff',extra=EX)
+def ocean_s():
+    ink='#0F2A33'; acc='#2B6F80'
+    body=f'''<div class="abs" style="inset:0;background:linear-gradient(175deg,#EAF6F8 0%,#CFE9EE 55%,#A9D6DF 100%)"></div><!--/bk-->
+{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','اسبح فيه','لونين جديدة · ماسك ستيل أو أسود',G.LB)}
+<div class="abs ar" style="left:48px;width:470px;top:300px;text-align:center;font-weight:900;font-size:36px;color:{ink}">أسود شفاف</div>
+<div class="abs ar" style="right:48px;width:470px;top:300px;text-align:center;font-weight:900;font-size:36px;color:{ink}">رمادي شفاف</div>
+{straps([('ocean-black-blk','Black'),('ocean-black-nat','Steel'),('ocean-grey-blk','Black'),('ocean-grey-nat','Steel')],700,55,ink,acc,370)}
+{foot(ink,'59','79','#0F2A33','#fff',1170)}'''
+    return G.doc('#CFE9EE',ink,body,extra=EX)
+def trail_s():
+    ink='#F4F1F2'; acc='#E7B9CF'
+    body=f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 50% 25%,#7A0D48 0%,#51022D 60%,#33011C 100%)"></div><!--/bk-->
+{head(ink,acc,'TRAIL LOOP · NEW','<bdi dir="ltr">Trail Loop</bdi> بـ','<bdi dir="ltr">3</bdi> ألوان جديدة','موصل ستيل أو أسود',G.LW)}
+<div class="abs en" style="left:30px;right:30px;top:300px;display:flex;justify-content:center;gap:40px;direction:ltr;color:#fff;font-weight:700;font-size:15px;letter-spacing:4px">
+ <div style="width:280px;text-align:center">BLACK CHARCOAL</div><div style="width:280px;text-align:center">BURGUNDY</div><div style="width:280px;text-align:center">SAND</div></div>
+{straps([('trail-charcoal-blk','Black'),('trail-charcoal-nat','Steel'),('trail-burgundy-blk','Black'),('trail-burgundy-nat','Steel'),('trail-sand-blk','Black'),('trail-sand-nat','Steel')],640,26,ink,acc,345)}
+{foot(ink,'79','99','#F4F1F2','#51022D',1170)}'''
+    return G.doc('#51022D',ink,body,pf_ink='#fff',extra=EX)
+if __name__=='__main__' and os.environ.get('STORIES'):
     for k,f in {'alpine':alpine_s,'ocean':ocean_s,'trail':trail_s}.items():
         G.STORY=True; G.shot(f'974-apple-{k}-story',f(),1920)

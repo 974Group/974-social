@@ -70,36 +70,41 @@ def trio(story):
 .c i{font-style:normal;font-weight:700;font-size:16px;letter-spacing:5px;text-transform:uppercase;color:#51022D;margin-top:22px}'''
     return G.doc('#F4F1F2','#2A0618',body,extra=ex)
 
-# 3) Fitbit fabric new colours
+# 3) Fitbit fabric new colours (light bg, bigger bands, white stands out)
 def fitbit(story):
-    F=P+'fitbit-fabric-new/fitbit-fabric-'
     cols=[('white','White'),('cream','Cream'),('indigo','Indigo'),('plum','Burgundy')]
+    SH='filter:drop-shadow(0 26px 24px rgba(28,31,85,.28)) drop-shadow(0 4px 6px rgba(28,31,85,.18))'
+    def band(k,n,x,y,w,hero=False):
+        h=int(w*hh(C+f'fb-{k}.png'))
+        d=int(min(w*1.12,h*0.95)); spot=f'<div class="abs" style="left:{x+w//2-d//2}px;top:{y+h//2-d//2}px;width:{d}px;height:{d}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A4FA6 0%,#2B2F7E 70%);box-shadow:0 30px 60px rgba(28,31,85,.35)"></div>' if hero else ''
+        return spot+img(C+f'fb-{k}.png',f'left:{x}px;top:{y}px;width:{w}px;{SH}')+f'<div class="abs en nm" style="left:{x}px;width:{w}px;top:{y+h+8}px">{n}</div>'
     if not story:
-        grid=''.join(f'<div class="t"><img src="file://{F}{k}.jpg"><i class="en">{n}</i></div>' for k,n in cols)
-        hero=f'<div class="abs" style="left:48px;right:48px;top:370px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">{grid}</div>'
-        top_price=750
+        pos=[(730,300,290),(400,300,290),(730,760,240),(400,760,240)]
+        pos=[(720,290,300),(400,290,300),(720,720,300),(400,720,300)]
+        pos=[(x,y,w) for x,y,w in pos]
+        hero=''.join(band(k,n,x,y,w,hero=(k=='white')) for (k,n),(x,y,w) in zip(cols,pos))
+        side=f'''<div class="abs" style="left:48px;top:470px;width:330px;color:#1C1F55;direction:rtl;text-align:center">
+  <div class="en" style="font-weight:900;font-size:170px;line-height:1;letter-spacing:-5px">74</div>
+  <div style="font-weight:900;font-size:40px;margin-top:-4px">ريال بس</div>
+  <div style="font-weight:700;font-size:24px;opacity:.7;margin-top:14px">سير فقط بدون الجهاز</div>
+  <div style="margin-top:30px">{G.cta('اختار لونك','#1C1F55','#fff')}</div></div>'''
+        bottom=''
     else:
-        grid=''.join(f'<div class="t big"><img src="file://{F}{k}.jpg"><i class="en">{n}</i></div>' for k,n in cols)
-        hero=f'<div class="abs" style="left:195px;right:195px;top:300px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px">{grid}</div>'
-        top_price=None
-    price=f'''<div class="abs" style="left:0;right:0;top:{top_price}px;text-align:center;color:#fff;direction:rtl">
-  <span class="en" style="font-weight:900;font-size:190px;line-height:1;letter-spacing:-5px">74</span> <span style="font-weight:900;font-size:42px">ريال بس</span></div>''' if top_price else ''
-    body=f'''<div class="abs" style="inset:0;background:linear-gradient(160deg,#2B2F7E 0%,#1C1F55 55%,#3A0E26 100%)"></div><!--/bk-->
-<img class="abs" src="file://{G.LW}" style="left:48px;top:46px;height:46px">
-{eb('FITBIT AIR · FABRIC','#B9BCE8')}
-<div class="abs ar" style="left:48px;right:48px;top:125px;color:#fff">
+        hero=band('white','White',320,285,440,hero=True)+''.join(band(k,n,x,870,210) for (k,n),x in zip(cols[1:],[790,435,80]))
+        side=''
+        bottom=f'''<div class="abs" style="right:48px;left:48px;top:1185px;display:flex;align-items:center;justify-content:space-between;direction:rtl;color:#1C1F55">
+  <div style="font-weight:900;font-size:30px"><span class="en" style="font-size:76px">74</span> ر.ق</div>
+  {G.cta('اختار لونك','#1C1F55','#fff')}</div>'''
+    body=f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 60% 35%,#F7F7FC 0%,#E6E8F5 55%,#D6D9EE 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LB}" style="left:48px;top:46px;height:46px">
+{eb('FITBIT AIR · FABRIC','#3A3F8F')}
+<div class="abs ar" style="left:48px;right:48px;top:125px;color:#1C1F55">
   <div style="font-weight:900;font-size:72px;line-height:1.1">4 ألوان جديدة لـ <span class="en">Fitbit Air</span></div>
-  <div style="font-weight:700;font-size:28px;opacity:.78;margin-top:8px">قماش ناعم · يتنفّس · خفيف على اليد</div>
+  <div style="font-weight:700;font-size:28px;opacity:.72;margin-top:8px">قماش ناعم · يتنفّس · خفيف على اليد</div>
 </div>
-{hero}{price}
-<div class="abs" style="right:48px;left:48px;top:{1085 if not story else 1100}px;display:flex;align-items:center;justify-content:space-between;direction:rtl;color:#fff">
-  <div style="font-weight:900;font-size:30px">{'سير فقط بدون الجهاز' if not story else '<span class="en" style="font-size:76px">74</span> ر.ق'}</div>
-  {G.cta('اختار لونك','#fff','#1C1F55')}
-</div>'''
-    ex=G.CTA_CSS+'''.t{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-bottom:12px;box-shadow:0 18px 30px rgba(0,0,0,.3)}
-.t img{width:100%;aspect-ratio:1;object-fit:cover}.t i{font-style:normal;font-weight:700;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#1C1F55}
-.t.big i{font-size:16px}'''
-    return G.doc('#1C1F55','#fff',body,pf_ink='#fff',extra=ex)
+{hero}{side}{bottom}'''
+    ex=G.CTA_CSS+'.nm{text-align:center;font-weight:700;font-size:15px;letter-spacing:5px;text-transform:uppercase;color:#3A3F8F}'
+    return G.doc('#E6E8F5','#1C1F55',body,extra=ex)
 
 # 4) Mesh
 def mesh(story):

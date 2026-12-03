@@ -23,8 +23,8 @@ def page():
 <div class="abs eb" style="left:90px;top:0">974 &nbsp;×&nbsp; THE EDITION</div>
 <img class="abs" src="file://{D}/edition-logo.png" style="left:84px;top:60px;width:330px;mix-blend-mode:lighten">
 <img class="abs" src="file://{G.LW}" style="left:90px;top:250px;height:150px;opacity:.72">
-<div class="abs sr" style="left:90px;right:90px;top:445px;font-size:84px;line-height:1.08">From tomorrow,<br>find us at The Edition.</div>
-<div class="abs ar" style="left:90px;right:90px;top:660px;text-align:right;color:#EDEDE8;font-weight:800;font-size:42px;line-height:1.45">من بكره.. منتجاتنا معروضة في <bdi dir="ltr" style="font-family:Lora;font-weight:400;white-space:nowrap">THE EDITION</bdi></div>
+<div class="abs sr" style="left:90px;right:90px;top:445px;font-size:84px;line-height:1.08">Now open,<br>find us at The Edition.</div>
+<div class="abs ar" style="left:90px;right:90px;top:660px;text-align:right;color:#EDEDE8;font-weight:800;font-size:42px;line-height:1.45">من اليوم.. منتجاتنا معروضة في <bdi dir="ltr" style="font-family:Lora;font-weight:400;white-space:nowrap">THE EDITION</bdi></div>
 <div class="abs" style="left:60px;right:60px;top:800px;display:flex;justify-content:space-around">{prods}</div>
 <div class="abs" style="left:60px;right:60px;top:1048px;height:16px;border-radius:3px;background:linear-gradient(180deg,#E6E8EA 0%,#9EA3A8 45%,#5E6368 100%);box-shadow:0 18px 30px rgba(0,0,0,.55)"></div>
 <div class="abs" style="left:90px;right:90px;top:1210px;display:flex;align-items:center;gap:22px;direction:rtl">

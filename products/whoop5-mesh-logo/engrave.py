@@ -9,7 +9,11 @@ def solid(size,col,a):
 for k,n in zip(ids,names):
     im=Image.open(f'/mnt/user-data/uploads/{k}-image.jpg').convert('RGBA')
     cx,cy,h=G[im.size]
-    w=round(h*L.width/L.height); a=L.resize((w,h),Image.LANCZOS).split()[3]
+    w=round(h*L.width/L.height); a0=L.resize((w,h),Image.LANCZOS).split()[3]
+    S=0.17; pad=int(S*h)+4
+    a0=a0.crop((-pad,0,w+pad,h))
+    a0=a0.transform(a0.size,Image.AFFINE,(1,-S,S*h/2,0,1,0),resample=Image.BICUBIC)
+    a=a0.rotate(1.2,expand=True,resample=Image.BICUBIC); w,h=a.size
     x,y=cx-w//2,cy-h//2
     base=np.array(im.convert('RGB').crop((x-20,y,x+w+20,y+h)),dtype=float).reshape(-1,3).mean(0)
     lum=base.mean()

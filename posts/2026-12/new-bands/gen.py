@@ -76,11 +76,11 @@ def fitbit(story):
     SH='filter:drop-shadow(0 26px 24px rgba(28,31,85,.28)) drop-shadow(0 4px 6px rgba(28,31,85,.18))'
     def band(k,n,x,y,w,hero=False):
         h=int(w*hh(C+f'fb-{k}.png'))
-        d=int(min(w*1.12,h*0.95)); spot=f'<div class="abs" style="left:{x+w//2-d//2}px;top:{y+h//2-d//2}px;width:{d}px;height:{d}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A4FA6 0%,#2B2F7E 70%);box-shadow:0 30px 60px rgba(28,31,85,.35)"></div>' if hero else ''
+        d=int(min(w*1.12,h*0.95)); spot=f'<div class="abs" style="left:{x+w//2-d//2}px;top:{y+h//2-d//2}px;width:{d}px;height:{d}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A4FA6 0%,#2B2F7E 70%);box-shadow:0 30px 60px rgba(28,31,85,.35)"></div>' if False else ''
         return spot+img(C+f'fb-{k}.png',f'left:{x}px;top:{y}px;width:{w}px;{SH}')+f'<div class="abs en nm" style="left:{x}px;width:{w}px;top:{y+h+8}px">{n}</div>'
     if not story:
         pos=[(730,300,290),(400,300,290),(730,760,240),(400,760,240)]
-        pos=[(720,290,300),(400,290,300),(720,720,300),(400,720,300)]
+        pos=[(740,280,275),(400,280,275),(740,735,275),(400,735,275)]
         pos=[(x,y,w) for x,y,w in pos]
         hero=''.join(band(k,n,x,y,w,hero=(k=='white')) for (k,n),(x,y,w) in zip(cols,pos))
         side=f'''<div class="abs" style="left:48px;top:470px;width:330px;color:#1C1F55;direction:rtl;text-align:center">

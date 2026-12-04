@@ -23,7 +23,7 @@ def post():
 {foot(1075)}'''
     return G.doc('#F1E6D6',INK,body,extra=G.CTA_CSS)
 def story():
-    big=['black','ice-mint','plum']
+    big=['silver','black','army']
     rest=[k for k in ORDER if k not in big]
     hero=''.join(f'<img src="file://{C}{k}.png" style="width:300px;{SH}">' for k in big)
     row=''.join(f'<img src="file://{C}{k}.png" style="width:128px;{SH}">' for k in rest)

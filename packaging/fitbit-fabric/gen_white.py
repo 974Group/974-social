@@ -13,7 +13,7 @@ PX = 300/25.4                      # px per mm
 BG, FG, STRIPE, GOLD = '#FFFFFF', '#111111', '#111111', '#111111'
 # window in FRONT-panel coordinates (px); front panel = 898 x 1122 (70 x 95 mm + 3 mm side bleed)
 WIN_W, WIN_H = round(22*PX), round(42*PX)
-WIN_X = (898 - WIN_W)//2; WIN_Y = (1122 - 100 - WIN_H)//2
+WIN_X = (898 - WIN_W)//2; WIN_Y = round(38*PX)   # same spot as the printed sample
 
 def stripes(h=355, y0=34, hh=None):
     # twill-weave motif as plain vector shapes (no SVG <pattern>: Chrome rasterises patterns in PDF -> blurry)
@@ -32,12 +32,18 @@ def stripes(h=355, y0=34, hh=None):
             f'<defs><clipPath id="c{h}"><rect x="0" y="{y0}" width="898" height="{hh}"/></clipPath></defs>'
             f'<g clip-path="url(#c{h})">{"".join(shapes)}</g></svg>')
 
-VARIANT = 'B'
+VARIANT = 'C'
 def front(band=None, v=None):
     v = v or VARIANT
     win_inner = (f'<div class="tray"></div><img src="file://{band}" style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);height:{round(52*PX)}px">' if band else '')
     win = f'<div class="win" style="left:{WIN_X}px;top:{WIN_Y}px;width:{WIN_W}px;height:{WIN_H}px;z-index:2">{win_inner}</div>'
     strip = f'<div class="abs" style="left:0;right:0;bottom:0;height:100px;overflow:hidden">{stripes(100, 14, 86)}</div>'
+    if v == 'C':   # big horizontal logo on top, window lower (like the sample)
+        return f'''<img class="abs" src="file://{LW}" style="left:62px;top:34px;width:620px">{win}
+<div class="abs en" style="left:70px;top:{WIN_Y-46}px;font-weight:700;font-size:22px;letter-spacing:7px">FABRIC BAND</div>
+<div class="abs ar" style="right:70px;top:{WIN_Y-54}px;font-size:26px;font-weight:700;opacity:.8">سير فابريك لـ <span class="en">Fitbit Air</span></div>
+<div class="abs ar" style="left:70px;top:{WIN_Y+40}px;width:200px;text-align:left;font-size:24px;font-weight:700;line-height:1.7;opacity:.75">يتسكر<br>باللزقة</div>
+<div class="abs ar" style="right:70px;top:{WIN_Y+40}px;width:200px;text-align:right;font-size:24px;font-weight:700;line-height:1.7;opacity:.75">خفيف<br>ويتنفس</div>{strip}'''
     if v == 'A':   # huge logo behind the window
         LWD = 790; LH = round(LWD*665/1196)
         return f'''<img class="abs" src="file://{LW}" style="left:{(898-LWD)//2}px;top:{WIN_Y+WIN_H//2-LH//2}px;width:{LWD}px">{win}
@@ -112,7 +118,7 @@ def page(inner):
 with sync_playwright() as p:
     br = p.chromium.launch()
     cols = ['grey', 'blush', 'fog', 'olive']
-    for v in 'AB':
+    for v in 'C':
         mk = ''.join(f'<div class="mk">{front("/home/claude/974-social/packaging/fitbit-fabric/strips/" + c + ".png", v)}</div>' for c in cols)
         open(f'box-white-mock-{v}.html', 'w').write(page(mk).replace('body{', 'body{background:#D9D4CE;'))
         pg2 = br.new_page(viewport={'width': 4*898 + 5*60, 'height': 1122 + 80})
@@ -121,7 +127,7 @@ with sync_playwright() as p:
     import shutil
     OUT='/mnt/user-data/outputs/packaging/'
     pgp = br.new_page()
-    for v in 'AB':
+    for v in 'C':
         globals()["VARIANT"] = v
         html = page(die(None)).replace('body{background:#333;', 'body{background:#fff;').replace('padding:40px;', 'padding:0;')
         fn=f'/home/claude/974-social/packaging/fitbit-fabric/box-white-print-{v}.html'; open(fn,'w').write(html)

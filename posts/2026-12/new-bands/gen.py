@@ -33,7 +33,7 @@ def glow(story):
 </div>
 {hero}
 <div class="abs ar" style="right:48px;left:48px;top:{940 if not story else 980}px;display:flex;gap:12px;direction:rtl">
-  <span class="tg">تبين في الظلام</span><span class="tg">ماسك ستيل عليه <span class="en">974</span></span><span class="tg">سير فقط بدون الجهاز</span>
+  <span class="tg">تبين في الظلام</span><span class="tg">ماسك عليه <span class="en">974</span></span><span class="tg">سير فقط بدون الجهاز</span>
 </div>
 <div class="abs" style="right:48px;left:48px;top:{1030 if not story else 1075}px;display:flex;align-items:center;justify-content:space-between;direction:rtl;color:#fff">
   <div style="font-weight:900;font-size:30px"><span class="en" style="font-size:80px;font-weight:900">99</span> ر.ق</div>

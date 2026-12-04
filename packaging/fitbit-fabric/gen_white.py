@@ -10,7 +10,7 @@ LW = '/home/claude/974-social/posts/2026-11/pilates-socks/src/logo-black.png'
 ANTON = '/home/claude/974-social/posts/2026-11/gta/fonts/anton.woff2'
 BAND = '/home/claude/974-social/products/fitbit-fabric-blush/src/'
 PX = 300/25.4                      # px per mm
-BG, FG, STRIPE, GOLD = '#FFFFFF', '#111111', '#111111', '#111111'
+BG, FG, STRIPE, GOLD = '#E6E6E4', '#111111', '#F26A1B', '#111111'
 # window in FRONT-panel coordinates (px); front panel = 898 x 1122 (70 x 95 mm + 3 mm side bleed)
 WIN_W, WIN_H = round(22*PX), round(42*PX)
 WIN_X = (898 - WIN_W)//2; WIN_Y = round(38*PX)   # same spot as the printed sample
@@ -84,7 +84,7 @@ CSS = f'''{FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}} body{{background:#333;font-family:Cairo;display:flex;gap:60px;padding:40px;align-items:flex-start}}
 .die{{position:relative;width:898px;height:3201px;overflow:hidden;background:{BG};color:{FG}}}
 .p{{position:absolute;left:0;width:898px;overflow:hidden}}
-.flap{{top:0;height:390px}} .front{{top:390px;height:1122px}} .side{{top:1512px;height:355px}} .back{{top:1867px;height:1122px}} .glue{{top:2989px;height:212px;background:#EDEDED}}
+.flap{{top:0;height:390px}} .front{{top:390px;height:1122px}} .side{{top:1512px;height:355px}} .back{{top:1867px;height:1122px}} .glue{{top:2989px;height:212px;background:#D6D6D4}}
 .back .rot{{position:absolute;inset:0;transform:rotate(180deg)}}
 .abs{{position:absolute}} .en{{font-family:Poppins;direction:ltr}} .ar{{direction:rtl}}
 .tag2{{font-family:Poppins;font-weight:700;letter-spacing:4px;font-size:18px}}

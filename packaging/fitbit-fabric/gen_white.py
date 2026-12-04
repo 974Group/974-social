@@ -1,5 +1,5 @@
 # Universal Fitbit Air FABRIC box — same die as the nylon-loop box (packaging/fitbit-box):
-# 70 W x 75 H x 30 D mm, 300 dpi, panels stacked: flap / front / side / back (rotated) / glue.
+# 70 W x 95 H x 25 D mm, 300 dpi, panels stacked: flap / front / side / back (rotated) / glue.
 # New: a vertical window cut in the middle of the front so the band colour shows; colour goes on a sticker.
 import sys
 sys.path.insert(0, '/home/claude/974-social/posts/2026-11/best-sellers-3')
@@ -57,10 +57,10 @@ def front(band=None, v=None):
 
 def die(band=None, bc=None, colour=None):
     return f'''<div class="die">
- <div class="p flap"><div class="abs tag2" style="left:0;right:0;top:62px;text-align:center">FABRIC · FITBIT AIR</div>
-   <img class="abs" src="file://{LW}" style="left:50%;top:250px;transform:translateX(-50%);width:165px"></div>
+ <div class="p flap"><div class="abs tag2" style="left:0;right:0;top:34px;text-align:center">FABRIC · FITBIT AIR</div>
+   <img class="abs" src="file://{LW}" style="left:50%;top:{round(15.5*PX)}px;transform:translateX(-50%);width:140px"></div>
  <div class="p front">{front(band)}</div>
- <div class="p side"><div class="loops">{stripes()}</div>
+ <div class="p side"><div class="loops">{stripes(295, 28)}</div>
    <div class="abs pill">FABRIC · FITBIT AIR</div></div>
  <div class="p back"><div class="rot">
   <img class="abs" src="file://{LW}" style="left:87px;top:56px;width:170px">
@@ -76,15 +76,15 @@ def die(band=None, bc=None, colour=None):
   <div class="abs en" style="left:87px;bottom:24px;font-size:11px;letter-spacing:2px;opacity:.6">MADE IN CHINA · DESIGNED IN QATAR</div>
  </div></div>
  <div class="p glue"></div>
- <svg class="cut" width="898" height="3201"><rect x="{round(449-20*PX)}" y="{round(14*PX)}" width="{round(40*PX)}" height="{round(4.5*PX)}" rx="{round(2.25*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/><rect x="{WIN_X}" y="{390+WIN_Y}" width="{WIN_W}" height="{WIN_H}" rx="{round(4*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/></svg>
+ <svg class="cut" width="898" height="3046"><rect x="{round(449-20*PX)}" y="{round(9*PX)}" width="{round(40*PX)}" height="{round(4.5*PX)}" rx="{round(2.25*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/><rect x="{WIN_X}" y="{295+WIN_Y}" width="{WIN_W}" height="{WIN_H}" rx="{round(4*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/></svg>
 </div>'''
 
 CSS = f'''{FONTS}
 @font-face{{font-family:Anton;src:url(file://{ANTON})}}
 *{{margin:0;padding:0;box-sizing:border-box}} body{{background:#333;font-family:Cairo;display:flex;gap:60px;padding:40px;align-items:flex-start}}
-.die{{position:relative;width:898px;height:3201px;overflow:hidden;background:{BG};color:{FG}}}
+.die{{position:relative;width:898px;height:3046px;overflow:hidden;background:{BG};color:{FG}}}
 .p{{position:absolute;left:0;width:898px;overflow:hidden}}
-.flap{{top:0;height:390px}} .front{{top:390px;height:1122px}} .side{{top:1512px;height:355px}} .back{{top:1867px;height:1122px}} .glue{{top:2989px;height:212px;background:#D6D6D4}}
+.flap{{top:0;height:295px}} .front{{top:295px;height:1122px}} .side{{top:1417px;height:295px}} .back{{top:1712px;height:1122px}} .glue{{top:2834px;height:212px;background:#D6D6D4}}
 .back .rot{{position:absolute;inset:0;transform:rotate(180deg)}}
 .abs{{position:absolute}} .en{{font-family:Poppins;direction:ltr}} .ar{{direction:rtl}}
 .tag2{{font-family:Poppins;font-weight:700;letter-spacing:4px;font-size:18px}}
@@ -133,7 +133,7 @@ with sync_playwright() as p:
         fn=f'/home/claude/974-social/packaging/fitbit-fabric/box-white-print-{v}.html'; open(fn,'w').write(html)
         pgp.goto('file://'+fn); pgp.wait_for_timeout(700)
         pdf=OUT+f'974-fitbit-fabric-white-box-70x95-{v}.pdf'
-        pgp.pdf(path=pdf, width=f'{898/PX:.2f}mm', height=f'{3201/PX:.2f}mm', scale=96/300, print_background=True)
+        pgp.pdf(path=pdf, width=f'{898/PX:.2f}mm', height=f'{3046/PX:.2f}mm', scale=96/300, print_background=True)
         shutil.copy(pdf, pdf[:-4]+'.ai')
         pgd = br.new_page(viewport={'width': 1000, 'height': 3300}); pgd.goto('file://'+fn); pgd.wait_for_timeout(500)
         pgd.locator('.die').screenshot(path=f'974-fitbit-fabric-white-box-70x95-{v}-dieline-300dpi.png')

@@ -40,10 +40,9 @@ def front(band=None, v=None):
     strip = f'<div class="abs" style="left:0;right:0;bottom:0;height:100px;overflow:hidden">{stripes(100, 14, 86)}</div>'
     if v == 'C':   # big horizontal logo on top, window lower (like the sample)
         return f'''<img class="abs" src="file://{LW}" style="left:62px;top:34px;width:620px">{win}
-<div class="abs en" style="left:70px;top:{WIN_Y-46}px;font-weight:700;font-size:22px;letter-spacing:7px">FABRIC BAND</div>
+<div class="abs en" style="left:70px;top:{WIN_Y-46}px;font-weight:700;font-size:22px;letter-spacing:7px;color:{STRIPE}">FABRIC BAND</div>
 <div class="abs ar" style="right:70px;top:{WIN_Y-54}px;font-size:26px;font-weight:700;opacity:.8">سير فابريك لـ <span class="en">Fitbit Air</span></div>
-<div class="abs ar" style="left:70px;top:{WIN_Y+40}px;width:200px;text-align:left;font-size:24px;font-weight:700;line-height:1.7;opacity:.75">يتسكر<br>باللزقة</div>
-<div class="abs ar" style="right:70px;top:{WIN_Y+40}px;width:200px;text-align:right;font-size:24px;font-weight:700;line-height:1.7;opacity:.75">خفيف<br>ويتنفس</div>{strip}'''
+<div class="abs ar" style="left:0;right:0;top:{WIN_Y+WIN_H+24}px;text-align:center;font-size:24px;font-weight:700;opacity:.75">يتسكر باللزقة · خفيف · يتنفس</div>{strip}'''
     if v == 'A':   # huge logo behind the window
         LWD = 790; LH = round(LWD*665/1196)
         return f'''<img class="abs" src="file://{LW}" style="left:{(898-LWD)//2}px;top:{WIN_Y+WIN_H//2-LH//2}px;width:{LWD}px">{win}
@@ -66,9 +65,10 @@ def die(band=None, bc=None, colour=None):
  <div class="p back"><div class="rot">
   <img class="abs" src="file://{LW}" style="left:87px;top:56px;width:170px">
   <div class="abs ar" style="left:87px;right:87px;top:170px;font-size:28px;font-weight:800;line-height:1.7">
-   صُنع بفخر من قطر.<br><span style="font-weight:500;opacity:.8">سيور بجودة عالية ترفع ستايلك اليومي. شكراً إنك تدعم مشروع محلي.</span></div>
+   براند قطري بفخر.<br><span style="font-weight:500;opacity:.8">سيور بجودة عالية ترفع ستايلك اليومي. شكراً إنك تدعم مشروع محلي.</span></div>
   <div class="abs en" style="left:87px;right:87px;top:420px;font-size:18px;font-weight:500;line-height:1.55;opacity:.8">
    Proudly founded in Qatar. Premium bands that elevate your everyday style. Thank you for supporting a local business.</div>
+  <div class="abs" style="left:0;right:0;top:560px;height:90px;overflow:hidden">{stripes(90, 10, 70)}</div>
   <div class="qr" style="left:87px;bottom:60px;width:220px"><img src="file://{B}qr.png"></div>
   <div class="abs ar" style="left:87px;bottom:300px;font-size:20px;font-weight:700;opacity:.85">امسح وتسوّق مباشرة</div>
   <div class="abs en" style="left:330px;bottom:75px;font-weight:700;font-size:16px;line-height:1.6">974GROUP.NET<br>+974 5555 6278<br>@974.Group</div>

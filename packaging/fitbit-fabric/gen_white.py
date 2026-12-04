@@ -11,9 +11,9 @@ ANTON = '/home/claude/974-social/posts/2026-11/gta/fonts/anton.woff2'
 BAND = '/home/claude/974-social/products/fitbit-fabric-blush/src/'
 PX = 300/25.4                      # px per mm
 BG, FG, STRIPE, GOLD = '#FFFFFF', '#111111', '#111111', '#111111'
-# window in FRONT-panel coordinates (px); front panel = 898 x 886 incl. 35 px side bleed
+# window in FRONT-panel coordinates (px); front panel = 898 x 1122 (70 x 95 mm + 3 mm side bleed)
 WIN_W, WIN_H = round(22*PX), round(42*PX)
-WIN_X = (898 - WIN_W)//2; WIN_Y = 185
+WIN_X = (898 - WIN_W)//2; WIN_Y = (1122 - 100 - WIN_H)//2
 
 def stripes(h=355, y0=34, hh=None):
     # twill-weave motif as plain vector shapes (no SVG <pattern>: Chrome rasterises patterns in PDF -> blurry)
@@ -41,11 +41,11 @@ def front(band=None, v=None):
     if v == 'A':   # huge logo behind the window
         LWD = 790; LH = round(LWD*665/1196)
         return f'''<img class="abs" src="file://{LW}" style="left:{(898-LWD)//2}px;top:{WIN_Y+WIN_H//2-LH//2}px;width:{LWD}px">{win}
-<div class="abs en" style="left:0;right:0;top:70px;text-align:center;font-weight:700;font-size:24px;letter-spacing:8px">FABRIC BAND · FITBIT AIR</div>
-<div class="abs ar" style="left:0;right:0;top:712px;text-align:center;font-size:26px;font-weight:700;opacity:.8">سير فابريك لـ <span class="en">Fitbit Air</span> · يتسكر باللزقة · خفيف</div>{strip}'''
+<div class="abs en" style="left:0;right:0;top:{WIN_Y-150}px;text-align:center;font-weight:700;font-size:26px;letter-spacing:8px">FABRIC BAND · FITBIT AIR</div>
+<div class="abs ar" style="left:0;right:0;top:{WIN_Y+WIN_H+60}px;text-align:center;font-size:28px;font-weight:700;opacity:.8">سير فابريك لـ <span class="en">Fitbit Air</span> · يتسكر باللزقة · خفيف</div>{strip}'''
     # B: big logo standing up on the left, text on the right
-    L = 470; T = 236
-    return f'''<img class="abs" src="file://{LW}" style="left:{(WIN_X-12)//2 + 8 - L//2}px;top:{WIN_Y+WIN_H//2-T//2}px;width:{L}px;transform:rotate(-90deg)">{win}
+    L = 420; T = round(L*665/1196)
+    return f'''<img class="abs" src="file://{LW}" style="left:{176 - L//2}px;top:{WIN_Y+WIN_H//2-T//2}px;width:{L}px;transform:rotate(-90deg)">{win}
 <div class="abs en" style="left:{WIN_X+WIN_W+40}px;top:{WIN_Y+10}px;width:230px;font-weight:700;font-size:26px;letter-spacing:6px;line-height:1.4">FABRIC<br>BAND</div>
 <div class="abs ar" style="left:{WIN_X+WIN_W+40}px;top:{WIN_Y+110}px;width:230px;text-align:left;font-size:26px;font-weight:700;line-height:1.5;opacity:.8">سير فابريك<br>لـ <span class="en">Fitbit Air</span></div>
 <div class="abs ar" style="left:{WIN_X+WIN_W+40}px;top:{WIN_Y+WIN_H-90}px;width:230px;text-align:left;font-size:22px;font-weight:700;line-height:1.6;opacity:.7">يتسكر باللزقة<br>خفيف · يتنفس</div>{strip}'''
@@ -70,15 +70,15 @@ def die(band=None, bc=None, colour=None):
   <div class="abs en" style="left:87px;bottom:24px;font-size:11px;letter-spacing:2px;opacity:.6">MADE IN CHINA · DESIGNED IN QATAR</div>
  </div></div>
  <div class="p glue"></div>
- <svg class="cut" width="898" height="2729"><rect x="{WIN_X}" y="{390+WIN_Y}" width="{WIN_W}" height="{WIN_H}" rx="{round(4*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/></svg>
+ <svg class="cut" width="898" height="3201"><rect x="{WIN_X}" y="{390+WIN_Y}" width="{WIN_W}" height="{WIN_H}" rx="{round(4*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/></svg>
 </div>'''
 
 CSS = f'''{FONTS}
 @font-face{{font-family:Anton;src:url(file://{ANTON})}}
 *{{margin:0;padding:0;box-sizing:border-box}} body{{background:#333;font-family:Cairo;display:flex;gap:60px;padding:40px;align-items:flex-start}}
-.die{{position:relative;width:898px;height:2729px;overflow:hidden;background:{BG};color:{FG}}}
+.die{{position:relative;width:898px;height:3201px;overflow:hidden;background:{BG};color:{FG}}}
 .p{{position:absolute;left:0;width:898px;overflow:hidden}}
-.flap{{top:0;height:390px}} .front{{top:390px;height:886px}} .side{{top:1276px;height:355px}} .back{{top:1631px;height:886px}} .glue{{top:2517px;height:212px;background:#EDEDED}}
+.flap{{top:0;height:390px}} .front{{top:390px;height:1122px}} .side{{top:1512px;height:355px}} .back{{top:1867px;height:1122px}} .glue{{top:2989px;height:212px;background:#EDEDED}}
 .back .rot{{position:absolute;inset:0;transform:rotate(180deg)}}
 .abs{{position:absolute}} .en{{font-family:Poppins;direction:ltr}} .ar{{direction:rtl}}
 .tag2{{font-family:Poppins;font-weight:700;letter-spacing:4px;font-size:18px}}
@@ -94,7 +94,7 @@ CSS = f'''{FONTS}
 .bcx{{width:230px;background:#fff;border-radius:10px;padding:8px 10px 6px;text-align:center;color:#111}} .bcx img{{display:block;width:100%;height:62px}}
 .bcx div{{font-family:Poppins;font-weight:600;font-size:13px;letter-spacing:3px;margin-top:2px}} .bcx small{{font-family:Poppins;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}}
 .cut{{position:absolute;left:0;top:0;pointer-events:none}}
-.mk{{position:relative;width:898px;height:886px;overflow:hidden;background:{BG};color:{FG};box-shadow:0 30px 60px rgba(0,0,0,.4)}}'''
+.mk{{position:relative;width:898px;height:1122px;overflow:hidden;background:{BG};color:{FG};box-shadow:0 30px 60px rgba(0,0,0,.4)}}'''
 
 def barcode(bc, colour):
     if not bc:
@@ -115,7 +115,20 @@ with sync_playwright() as p:
     for v in 'AB':
         mk = ''.join(f'<div class="mk">{front("/home/claude/974-social/packaging/fitbit-fabric/strips/" + c + ".png", v)}</div>' for c in cols)
         open(f'box-white-mock-{v}.html', 'w').write(page(mk).replace('body{', 'body{background:#D9D4CE;'))
-        pg2 = br.new_page(viewport={'width': 4*898 + 5*60, 'height': 886 + 80})
+        pg2 = br.new_page(viewport={'width': 4*898 + 5*60, 'height': 1122 + 80})
         pg2.goto(f'file:///home/claude/974-social/packaging/fitbit-fabric/box-white-mock-{v}.html'); pg2.wait_for_timeout(600)
         pg2.screenshot(path=f'974-fitbit-fabric-white-box-mockup-{v}.png')
+    import shutil
+    OUT='/mnt/user-data/outputs/packaging/'
+    pgp = br.new_page()
+    for v in 'AB':
+        globals()["VARIANT"] = v
+        html = page(die(None)).replace('body{background:#333;', 'body{background:#fff;').replace('padding:40px;', 'padding:0;')
+        fn=f'/home/claude/974-social/packaging/fitbit-fabric/box-white-print-{v}.html'; open(fn,'w').write(html)
+        pgp.goto('file://'+fn); pgp.wait_for_timeout(700)
+        pdf=OUT+f'974-fitbit-fabric-white-box-70x95-{v}.pdf'
+        pgp.pdf(path=pdf, width=f'{898/PX:.2f}mm', height=f'{3201/PX:.2f}mm', scale=96/300, print_background=True)
+        shutil.copy(pdf, pdf[:-4]+'.ai')
+        pgd = br.new_page(viewport={'width': 1000, 'height': 3300}); pgd.goto('file://'+fn); pgd.wait_for_timeout(500)
+        pgd.locator('.die').screenshot(path=f'974-fitbit-fabric-white-box-70x95-{v}-dieline-300dpi.png')
     br.close()

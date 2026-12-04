@@ -57,8 +57,8 @@ def front(band=None, v=None):
 
 def die(band=None, bc=None, colour=None):
     return f'''<div class="die">
- <div class="p flap"><div class="abs tag2" style="left:87px;top:50%;transform:translateY(-50%)">FABRIC · FITBIT AIR</div>
-   <img class="abs" src="file://{LW}" style="right:87px;top:50%;transform:translateY(-50%);width:150px"></div>
+ <div class="p flap"><div class="abs tag2" style="left:0;right:0;top:62px;text-align:center">FABRIC · FITBIT AIR</div>
+   <img class="abs" src="file://{LW}" style="left:50%;top:250px;transform:translateX(-50%);width:165px"></div>
  <div class="p front">{front(band)}</div>
  <div class="p side"><div class="loops">{stripes()}</div>
    <div class="abs pill">FABRIC · FITBIT AIR</div></div>
@@ -76,7 +76,7 @@ def die(band=None, bc=None, colour=None):
   <div class="abs en" style="left:87px;bottom:24px;font-size:11px;letter-spacing:2px;opacity:.6">MADE IN CHINA · DESIGNED IN QATAR</div>
  </div></div>
  <div class="p glue"></div>
- <svg class="cut" width="898" height="3201"><rect x="{WIN_X}" y="{390+WIN_Y}" width="{WIN_W}" height="{WIN_H}" rx="{round(4*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/></svg>
+ <svg class="cut" width="898" height="3201"><rect x="{round(449-20*PX)}" y="{round(14*PX)}" width="{round(40*PX)}" height="{round(4.5*PX)}" rx="{round(2.25*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/><rect x="{WIN_X}" y="{390+WIN_Y}" width="{WIN_W}" height="{WIN_H}" rx="{round(4*PX)}" fill="none" stroke="#E3001B" stroke-width="2"/></svg>
 </div>'''
 
 CSS = f'''{FONTS}

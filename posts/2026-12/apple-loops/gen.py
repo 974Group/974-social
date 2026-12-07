@@ -21,7 +21,7 @@ def alpine():
     ink='#3B2A1A'; acc='#9A5B2E'
     g=''.join(cell(f'alpine-{k}',n,300,acc) for k,n in [('light-blue','Light blue'),('burgundy','Burgundy'),('desert','Desert'),('dark-olive','Dark olive')])
     body=f'''<div class="abs" style="inset:0;background:linear-gradient(165deg,#F6EEE2 0%,#EAD9BF 60%,#DCC29C 100%)"></div><!--/bk-->
-{head(ink,acc,'ALPINE LOOP · NEW','ألوان Alpine','الجديدة','4 ألوان · ماسك ستيل أو أسود · مقاس 44/45/46/49mm',G.LB)}
+{head(ink,acc,'ALPINE LOOP · NEW','ألوان Alpine','الجديدة','4 ألوان · قفل ستيل أو أسود · مقاس 44/45/46/49mm',G.LB)}
 <div class="abs" style="left:150px;right:150px;top:285px;display:grid;grid-template-columns:1fr 1fr;row-gap:22px;justify-items:center">{g}</div>
 {foot(ink,'79','99','#3B2A1A','#fff',1105)}'''
     return G.doc('#EAD9BF',ink,body,extra=EX)
@@ -32,7 +32,7 @@ def ocean():
         return f'''<div class="abs" style="left:{x}px;top:{y}px;display:flex;gap:20px">{cell(f'ocean-{c}-nat','Steel',300,acc)}{cell(f'ocean-{c}-blk','Black',300,acc)}</div>
 <div class="abs ar" style="left:{lx}px;top:{y+130}px;width:330px;color:#fff;text-align:center"><div style="font-weight:900;font-size:44px">{cn}</div><div class="en" style="font-weight:700;font-size:15px;letter-spacing:4px;color:{acc};margin-top:4px">STEEL / BLACK BUCKLE</div></div>'''
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 50% 20%,#2F4A55 0%,#16252C 60%,#0D171C 100%)"></div><!--/bk-->
-{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','بلونين جديدة','أسود شفاف ورمادي شفاف · ماسك ستيل أو أسود · اسبح فيه',G.LW)}
+{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','بلونين جديدة','أسود شفاف ورمادي شفاف · قفل ستيل أو أسود · اسبح فيه',G.LW)}
 {pair('grey','رمادي شفاف',420,280,48)}
 {pair('black','أسود شفاف',40,660,700)}
 {foot(ink,'59','79','#9FD3DE','#0D171C',1085)}'''
@@ -71,7 +71,7 @@ def alpine_s():
     hero=pimg('alpine-light-blue',310,270,460,'Light blue',acc)
     small=''.join(pimg(f'alpine-{k}',x,845,230,n,acc) for (k,n),x in zip([('burgundy','Burgundy'),('desert','Desert'),('dark-olive','Dark olive')],[805,425,45]))
     body=f'''<div class="abs" style="inset:0;background:linear-gradient(165deg,#F6EEE2 0%,#EAD9BF 60%,#DCC29C 100%)"></div><!--/bk-->
-{head(ink,acc,'ALPINE LOOP · NEW','ألوان Alpine','الجديدة','4 ألوان · ماسك ستيل أو أسود · مقاس 44/45/46/49mm',G.LB)}
+{head(ink,acc,'ALPINE LOOP · NEW','ألوان Alpine','الجديدة','4 ألوان · قفل ستيل أو أسود · مقاس 44/45/46/49mm',G.LB)}
 {hero}{small}{foot(ink,'79','99','#3B2A1A','#fff',1165)}'''
     return G.doc('#EAD9BF',ink,body,extra=EX)
 def ocean_s():
@@ -81,7 +81,7 @@ def ocean_s():
         g+=f'<div class="abs ar" style="right:48px;top:{y-10}px;font-weight:900;font-size:34px;color:#fff">{cn}</div>'
         g+=pimg(f'ocean-{c}-nat',170,y+40,320,'Steel buckle',acc)+pimg(f'ocean-{c}-blk',590,y+40,320,'Black buckle',acc)
     body=f'''<div class="abs" style="inset:0;background:linear-gradient(180deg,#2F4A55 0%,#16252C 55%,#0D171C 100%)"></div><!--/bk-->
-{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','بلونين جديدة','ماسك ستيل أو أسود · اسبح فيه · <span class="en">44/45/46/49mm</span>',G.LW)}
+{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','بلونين جديدة','قفل ستيل أو أسود · اسبح فيه · <span class="en">44/45/46/49mm</span>',G.LW)}
 {g}{foot(ink,'59','79','#9FD3DE','#0D171C',1165)}'''
     return G.doc('#16252C',ink,body,pf_ink='#fff',extra=EX)
 def trail_s():
@@ -103,14 +103,14 @@ def straps(items,h,gap,ink,acc,top=300):
 def alpine_s():
     ink='#F6EEE2'; acc='#DCC29C'
     body=f'''<div class="abs" style="inset:0;background:linear-gradient(170deg,#4A3624 0%,#2E2116 60%,#1E150D 100%)"></div><!--/bk-->
-{head(ink,acc,'ALPINE LOOP · NEW','ألوان','<bdi dir="ltr">Alpine</bdi> الجديدة','4 ألوان · ماسك ستيل أو أسود',G.LW)}
+{head(ink,acc,'ALPINE LOOP · NEW','ألوان','<bdi dir="ltr">Alpine</bdi> الجديدة','4 ألوان · قفل ستيل أو أسود',G.LW)}
 {straps([('alpine-light-blue','Light<br>blue'),('alpine-burgundy','Burgundy'),('alpine-desert','Desert'),('alpine-dark-olive','Dark<br>olive')],720,70,ink,acc)}
 {foot(ink,'79','99','#DCC29C','#1E150D',1170)}'''
     return G.doc('#2E2116',ink,body,pf_ink='#fff',extra=EX)
 def ocean_s():
     ink='#0F2A33'; acc='#2B6F80'
     body=f'''<div class="abs" style="inset:0;background:linear-gradient(175deg,#EAF6F8 0%,#CFE9EE 55%,#A9D6DF 100%)"></div><!--/bk-->
-{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','اسبح فيه','لونين جديدة · ماسك ستيل أو أسود',G.LB)}
+{head(ink,acc,'OCEAN LOOP · NEW','<bdi dir="ltr">Ocean</bdi> شفاف..','اسبح فيه','لونين جديدة · قفل ستيل أو أسود',G.LB)}
 <div class="abs ar" style="left:48px;width:470px;top:300px;text-align:center;font-weight:900;font-size:36px;color:{ink}">أسود شفاف</div>
 <div class="abs ar" style="right:48px;width:470px;top:300px;text-align:center;font-weight:900;font-size:36px;color:{ink}">رمادي شفاف</div>
 {straps([('ocean-black-blk','Black'),('ocean-black-nat','Steel'),('ocean-grey-blk','Black'),('ocean-grey-nat','Steel')],700,55,ink,acc,370)}

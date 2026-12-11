@@ -63,8 +63,8 @@ def story():
 DAYS=[
  ('thu','الخميس','THURSDAY','10','DAY 1','<bdi dir="ltr" class="en">10:00</bdi> الصبح – <bdi dir="ltr" class="en">9:00</bdi> الليل','10 AM – 9 PM',
    [('Kick Off Run','<bdi dir="ltr">17:45</bdi>'),('Drone Show','<bdi dir="ltr">19:50</bdi>')],DK,'lusail.png'),
- ('fri','الجمعة','FRIDAY','11','DAY 2','<bdi dir="ltr" class="en">9:00</bdi> الصبح – <bdi dir="ltr" class="en">8:00</bdi> المسا','9 AM – 8 PM',
-   [('Sprint Race','<bdi dir="ltr">06:45</bdi>'),('Pro Women Race','<bdi dir="ltr">12:05</bdi>')],M,'swim.png'),
+ ('fri','الجمعة','FRIDAY','11','DAY 2','<bdi dir="ltr" class="en">12:00</bdi> الظهر – <bdi dir="ltr" class="en">8:00</bdi> المسا','12 PM – 8 PM',
+   [('Sprint Race','<bdi dir="ltr">06:45</bdi>'),('Pro Women Race','<bdi dir="ltr">12:05</bdi>')],M,'booth.jpg'),
  ('sat','السبت','SATURDAY','12','LAST DAY','<bdi dir="ltr" class="en">9:00</bdi> الصبح – <bdi dir="ltr" class="en">8:00</bdi> المسا','9 AM – 8 PM',
    [('T100','<bdi dir="ltr">07:00</bdi>'),('Men Pro Race','<bdi dir="ltr">13:05</bdi>')],'#2A0618','finish.png'),
 ]
@@ -73,7 +73,8 @@ def day(d):
     last='آخر يوم.. لا يفوتك' if k=='sat' else 'اليوم في الإكسبو'
     last_en="Last day, don't miss it" if k=='sat' else 'Today at the Expo'
     evs=''.join(f'<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.2)"><span class="en" style="font-weight:700;font-size:26px">{n}</span><span class="en" style="font-weight:800;font-size:26px;color:{GO}">{t}</span></div>' for n,t in ev)
-    b=f'''<div class="abs" style="left:0;right:0;top:0;height:860px;background:url({I(ph)}) center 35%/cover no-repeat"></div>
+    if ph=='booth.jpg': return booth_day(d,evs,last,last_en)
+    b=f'''<div class="abs" style="left:0;right:0;top:0;height:860px;background:url({I(ph)}) center {'52%' if ph=='booth.jpg' else '35%'}/cover no-repeat"></div>
 <div class="abs" style="left:0;right:0;top:0;height:860px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 30%,{bg} 100%)"></div>
 {lock(150,40,False)}
 <div class="abs" style="left:60px;right:60px;top:1180px"><div style="display:inline-block;border:2px solid rgba(255,255,255,.35);border-radius:28px;padding:22px 34px;width:100%;box-sizing:border-box;text-align:center"><div class="lbl" style="font-size:16px;color:{GO};margin-bottom:8px">AT OUR BOOTH · في البوث</div>{PROD}</div></div>
@@ -96,6 +97,33 @@ def day(d):
 </div>'''
     return page(bg,b,1920)
 
-G.STORY=False; G.shot('974-t100-expo-post',post())
-G.STORY=True; G.shot('974-t100-expo-story',story(),1920)
-for d in DAYS: G.shot(f'974-t100-expo-day-{d[3]}-{d[0]}',day(d),1920)
+def booth_day(d,evs,last,last_en):
+    k,ar,en,num,tag,hrs,hrs_en,ev,bg,ph=d
+    b=f'''<div class="abs" style="left:0;right:0;top:0;height:1080px;background:url({I(ph)}) center 58%/cover no-repeat"></div>
+<div class="abs" style="left:0;right:0;top:0;height:1080px;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,{bg} 100%)"></div>
+{lock(150,40,False)}
+<div class="abs pill lbl" style="right:60px;top:146px;background:{GO};color:{DK};font-size:20px">{tag}</div>
+<div class="abs" style="left:60px;right:60px;top:1040px;direction:rtl;text-align:right">
+  <div class="lbl" style="font-size:20px;color:{GO}">QATAR T100 EXPO · LUSAIL PLAZA</div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;direction:rtl;margin-top:8px">
+    <div style="display:flex;align-items:flex-end;gap:22px;direction:rtl">
+      <div class="en" style="font-weight:900;font-size:170px;line-height:.85">{num}</div>
+      <div><div style="font-weight:900;font-size:56px;line-height:1">{ar}</div><div class="en" style="font-weight:700;font-size:26px;opacity:.85">{en} · DEC</div></div>
+    </div>
+    <div style="text-align:left"><div style="font-weight:900;font-size:44px;line-height:1.1">تعال زورنا</div><div class="en" style="font-weight:600;font-size:22px;opacity:.85">Come see us</div></div>
+  </div>
+</div>
+<div class="abs" style="left:60px;right:60px;top:1330px;direction:rtl">
+  <div style="display:flex;justify-content:space-between;align-items:center;direction:rtl">
+    <div><div style="font-weight:900;font-size:40px">{hrs}</div><div class="en" style="font-weight:600;font-size:22px;opacity:.85">Expo open {hrs_en}</div></div>
+    <div style="text-align:left"><div style="font-weight:900;font-size:34px">لوسيل بلازا</div><div class="en" style="font-weight:600;font-size:22px;opacity:.85">Lusail Plaza</div></div>
+  </div>
+  <div style="margin-top:22px;direction:ltr">{evs}</div>
+</div>
+<div class="abs" style="left:60px;right:60px;top:1640px;text-align:center"><span style="font-weight:800;font-size:28px">نظارات · سيور ساعات · دلاغات</span><div class="en" style="font-weight:600;font-size:20px;opacity:.8;margin-top:4px">Sunglasses · Smartwatch bands · Socks</div></div>'''
+    return page(bg,b,1920)
+
+G.STORY=True
+for d in DAYS:
+    if d[0]!='fri': continue
+    G.shot(f'974-t100-expo-day-{d[3]}-{d[0]}',day(d),1920)

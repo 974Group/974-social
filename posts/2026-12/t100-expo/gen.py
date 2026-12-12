@@ -65,7 +65,7 @@ DAYS=[
    [('Kick Off Run','<bdi dir="ltr">17:45</bdi>'),('Drone Show','<bdi dir="ltr">19:50</bdi>')],DK,'lusail.png'),
  ('fri','الجمعة','FRIDAY','11','DAY 2','<bdi dir="ltr" class="en">12:00</bdi> الظهر – <bdi dir="ltr" class="en">8:00</bdi> المسا','12 PM – 8 PM',
    [('Sprint Race','<bdi dir="ltr">06:45</bdi>'),('Pro Women Race','<bdi dir="ltr">12:05</bdi>')],M,'booth.jpg'),
- ('sat','السبت','SATURDAY','12','LAST DAY','<bdi dir="ltr" class="en">9:00</bdi> الصبح – <bdi dir="ltr" class="en">8:00</bdi> المسا','9 AM – 8 PM',
+ ('sat','السبت','SATURDAY','12','LAST DAY','<bdi dir="ltr" class="en">10:00</bdi> الصبح – <bdi dir="ltr" class="en">5:00</bdi> العصر','10 AM – 5 PM',
    [('T100','<bdi dir="ltr">07:00</bdi>'),('Men Pro Race','<bdi dir="ltr">13:05</bdi>')],'#2A0618','finish.png'),
 ]
 def day(d):
@@ -125,5 +125,5 @@ def booth_day(d,evs,last,last_en):
 
 G.STORY=True
 for d in DAYS:
-    if d[0]!='fri': continue
+    if d[0]!='sat': continue
     G.shot(f'974-t100-expo-day-{d[3]}-{d[0]}',day(d),1920)

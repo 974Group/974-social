@@ -42,7 +42,7 @@ def front(band=None, v=None):
         return f'''<img class="abs" src="file://{LW}" style="left:62px;top:34px;width:620px">{win}
 <div class="abs en" style="left:70px;top:{WIN_Y-46}px;font-weight:700;font-size:22px;letter-spacing:7px;color:{STRIPE}">FABRIC BAND</div>
 <div class="abs ar" style="right:70px;top:{WIN_Y-54}px;font-size:26px;font-weight:700;opacity:.8">سير فابريك لـ <span class="en">Fitbit Air</span></div>
-<div class="abs ar" style="left:0;right:0;top:{WIN_Y+WIN_H+24}px;text-align:center;font-size:24px;font-weight:700;opacity:.75">يتسكر باللزقة · خفيف · يتنفس</div>{strip}'''
+<div class="abs ar" style="left:0;right:0;top:{WIN_Y+WIN_H+24}px;text-align:center;font-size:24px;font-weight:700;opacity:.75">يتسكر باللزقة · خفيف · يتنفس</div>'''
     if v == 'A':   # huge logo behind the window
         LWD = 790; LH = round(LWD*665/1196)
         return f'''<img class="abs" src="file://{LW}" style="left:{(898-LWD)//2}px;top:{WIN_Y+WIN_H//2-LH//2}px;width:{LWD}px">{win}
@@ -90,7 +90,7 @@ CSS = f'''{FONTS}
 .tag2{{font-family:Poppins;font-weight:700;letter-spacing:4px;font-size:18px}}
 .tag{{display:flex;align-items:center;gap:14px}} .tag span{{font-family:Poppins;font-weight:700;letter-spacing:4px;font-size:18px;color:{GOLD}}}
 .tag b{{display:block;width:200px;height:52px;border:3px solid {GOLD};border-radius:26px}}
-.win{{position:absolute;border-radius:{round(4*PX)}px;overflow:hidden;background:#F4F1F2;outline:3px solid #111;outline-offset:12px;display:flex;align-items:center;justify-content:center}}
+.win{{position:absolute;border-radius:{round(4*PX)}px;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center}}
 .tray{{position:absolute;inset:0;background:linear-gradient(180deg,#E9E5E0 0%,#F7F5F2 18%,#F7F5F2 85%,#E9E5E0 100%)}}
 .win span{{font-family:Poppins;color:#999;font-size:22px;text-align:center;line-height:1.5}}
 .loops{{position:absolute;inset:0}} .loops i{{position:absolute;background:{STRIPE};border-radius:999px}}

@@ -42,7 +42,7 @@ def front(band=None, v=None):
         return f'''<img class="abs" src="file://{LW}" style="left:62px;top:34px;width:620px">{win}
 <div class="abs en" style="left:70px;top:{WIN_Y-46}px;font-weight:700;font-size:22px;letter-spacing:7px;color:{STRIPE}">FABRIC BAND</div>
 <div class="abs ar" style="right:70px;top:{WIN_Y-54}px;font-size:26px;font-weight:700;opacity:.8">سير فابريك لـ <span class="en">Fitbit Air</span></div>
-<div class="abs ar" style="left:0;right:0;top:{WIN_Y+WIN_H+24}px;text-align:center;font-size:24px;font-weight:700;opacity:.75">يتسكر باللزقة · خفيف · يتنفس</div>'''
+<div class="abs ar" style="left:0;right:0;top:{WIN_Y+WIN_H+24}px;text-align:center;font-size:24px;font-weight:700;opacity:.75">يتسكر باللزقة · خفيف · يتنفس</div>{strip}'''
     if v == 'A':   # huge logo behind the window
         LWD = 790; LH = round(LWD*665/1196)
         return f'''<img class="abs" src="file://{LW}" style="left:{(898-LWD)//2}px;top:{WIN_Y+WIN_H//2-LH//2}px;width:{LWD}px">{win}
@@ -60,7 +60,7 @@ def die(band=None, bc=None, colour=None):
  <div class="p flap"><div class="abs tag2" style="left:0;right:0;top:34px;text-align:center">FABRIC · FITBIT AIR</div>
    <img class="abs" src="file://{LW}" style="left:50%;top:{round(15.5*PX)}px;transform:translateX(-50%);width:140px"></div>
  <div class="p front">{front(band)}</div>
- <div class="p side"><div class="loops">{stripes(295, 28)}</div>
+ <div class="p side"><div class="loops">{stripes(295, 59, 295-59-28)}</div>
    <div class="abs pill">FABRIC · FITBIT AIR</div></div>
  <div class="p back"><div class="rot">
   <img class="abs" src="file://{LW}" style="left:87px;top:56px;width:170px">

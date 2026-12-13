@@ -33,7 +33,7 @@ C['bands-5-1']=g+plus(470,520)+zone(40,250,370,560)+im(S+'navyyellow.png',70,330
 G=P+'2026-11/silver-black-goggles/cut/0.png'; BR=P+'2026-12/brown-goggles/cut.png'; FM=P+'2026-11/face-mask/src/cut/'
 C['goggles-2-masks']=im(BR,580,230,440,280)+im(G,580,560,440,280)+plus(500,540)+zone(30,260,410,560)+im(FM+'black.png',55,330,180,230)+im(FM+'navy.png',235,560,180,230)+pill('FREE ×2',95,200)
 # 3) maroon band + free maroon socks
-C['national-day']=im(P+'2026-11/waterproof/src/cut/maroon.png',580,260,440,520)+plus(500,540)+zone(40,250,400,600)+im(P+'2026-11/grip-socks/cut/maroon.png',90,330,300,470)+pill('FREE',150,200)+f'<div class="tg" style="left:0;right:0;top:880px">طقم اليوم الوطني</div>'
+C['national-day']=im(P+'2026-11/maroon-qatar/cut/p49m-0.png',580,260,440,520)+plus(500,540)+zone(40,250,400,600)+im(P+'2026-11/grip-socks/cut/maroon.png',90,330,300,470)+pill('FREE',150,200)+f'<div class="tg" style="left:0;right:0;top:880px">طقم اليوم الوطني</div>'
 # 4) whoop band + charm 50%
 C['charm-half']=im(S+'black.png',600,250,400,520)+plus(500,540)+zone(40,300,400,480)+im(P+'2026-11/enamel-charms/cut/03-pink-car.png',60,420,360,200)+pill('-50%',140,240)
 # 5) 3 runner socks = 149

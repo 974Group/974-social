@@ -72,3 +72,22 @@ if __name__=='__main__':
     post('974-fabric-4',post_html())
     G.STORY=True; h=story_html()
     (story if 'full' in sys.argv else still)('974-fabric-4',h,10.5)
+
+def story_still_html():
+    k='dusty-rose'
+    others=''.join(f'<div style="display:flex;flex-direction:column;align-items:center;margin:0 18px"><img src="{C(o)}" style="height:170px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.15))"><span class="en" style="font-weight:700;font-size:18px;letter-spacing:3px;color:{COL[o]};margin-top:6px;text-transform:uppercase">{NAME[o]}</span></div>' for o in ['lime','hot-pink','aqua'])
+    body=f'''<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 38%,#F6E9E5 0%,#EAD6D0 55%,#D9BDB5 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LB}" style="left:0;right:0;margin:auto;top:20px;height:44px">
+<div class="abs" style="left:0;right:0;top:95px;text-align:center;direction:rtl;color:{INK}">
+ <div class="new" style="position:static;display:inline-block;font-size:22px;padding:5px 22px">NEW COLOUR</div>
+ <div class="en" style="font-weight:800;font-size:96px;line-height:1.05;color:{COL[k]};margin-top:14px">Dusty Rose</div>
+ <div style="font-weight:800;font-size:34px">لون جديد لسيور القماش · <span class="en">Whoop 5.0</span> و <span class="en">MG</span></div>
+</div>
+<img class="abs" src="{C(k)}" style="left:0;right:0;margin:auto;top:360px;height:560px;filter:drop-shadow(0 30px 28px rgba(80,40,30,.28))">
+<div class="abs" style="left:0;right:0;top:950px;text-align:center;direction:rtl;font-weight:700;font-size:24px;color:#6d5a5e">وبعد متوفر بـ</div>
+<div class="abs" style="left:0;right:0;top:990px;display:flex;justify-content:center">{others}</div>
+<div class="abs" style="left:0;right:0;top:1225px;text-align:center;direction:rtl;color:{INK}"><span style="font-weight:900;font-size:56px">{P(99)}</span> <span style="font-weight:800;font-size:30px;color:#720842">· اطلبه من الموقع</span></div>'''
+    return G.doc(BG,INK,body,pf_ink=INK,extra=CSS)
+
+if 'still-story' in sys.argv:
+    G.STORY=True; G.shot('974-fabric-4-story-still',story_still_html(),1920)

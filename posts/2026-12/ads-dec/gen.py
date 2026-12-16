@@ -40,7 +40,7 @@ def goggles(story):
 <div class="abs" style="right:54px;top:118px"><span class="rank" style="background:{ink};color:#FFD84A">الأكثر مبيعاً آخر أسبوعين</span></div>
 <div class="abs h1" style="right:54px;top:178px;font-size:92px;color:{ink};text-align:right">رقم <span class="en" style="font-weight:800">1</span> عندنا</div>
 <div class="abs sub" style="right:56px;top:292px;font-size:30px;color:{ink};text-align:right">قوقلز بالستراب.. وتتحوّل نظارة شمسية بالذراعين</div>
-<img class="c" src="{F(SG + 'yellow.png')}" style="left:30px;top:350px;width:1020px;height:560px;filter:drop-shadow(0 30px 30px rgba(90,40,0,.35))">
+<img class="c" src="{F(SG + 'black.png')}" style="left:30px;top:350px;width:1020px;height:560px;filter:drop-shadow(0 30px 30px rgba(90,40,0,.35))">
 <div class="abs" style="left:40px;right:40px;top:905px;display:flex;justify-content:space-between">{sw}</div>
 <div class="abs" style="left:54px;right:54px;top:1090px;display:flex;align-items:center;justify-content:space-between">{price(209, ink, '#FFD84A', True)}{chips(['بولرايز + UV', 'عدستين بالعلبة', 'TR90 خفيفة'], 'rgba(255,255,255,.55)', ink)}</div>'''
     else:
@@ -48,9 +48,8 @@ def goggles(story):
 {logo(False)}<div class="abs trk" style="right:54px;top:62px;color:{ink}">SUMMER EDITION</div>
 <div class="abs h1" style="right:54px;top:120px;font-size:100px;color:{ink};text-align:right">الكل يطلبها..<br>وانت؟</div>
 <div class="abs" style="right:54px;top:355px"><span class="rank" style="background:{ink};color:#FFD84A">الأكثر مبيعاً آخر أسبوعين</span></div>
-<img class="c" src="{F(SG + 'black.png')}" style="left:20px;top:415px;width:860px;height:375px;transform:rotate(-4deg);filter:drop-shadow(0 26px 26px rgba(90,40,0,.35))">
-<img class="c" src="{F(SG + 'yellow.png')}" style="left:200px;top:800px;width:860px;height:375px;transform:rotate(4deg);filter:drop-shadow(0 26px 26px rgba(90,40,0,.35))">
-<div class="abs sub" style="right:56px;top:1195px;font-size:30px;color:{ink};text-align:right">قوقلز ونظارة شمسية بنفس الوقت · <span class="en" style="font-weight:700">4</span> ألوان</div>
+<img class="c" src="{F(SG + 'black.png')}" style="left:20px;top:470px;width:1040px;height:640px;transform:rotate(-5deg);filter:drop-shadow(0 30px 30px rgba(90,40,0,.4))">
+<div class="abs sub" style="right:56px;top:1195px;font-size:30px;color:{ink};text-align:right">قوقلز ونظارة شمسية بنفس الوقت · ومتوفرة بـ <span class="en" style="font-weight:700">4</span> ألوان</div>
 <div class="abs" style="left:54px;right:54px;top:1255px;display:flex;align-items:center;justify-content:space-between">{price(209, ink, '#FFD84A', True)}{chips(['بولرايز + UV', 'عدستين'], 'rgba(255,255,255,.55)', ink)}</div>'''
     return G.doc('#F7B52C', ink, body, ink, CSS)
 
@@ -184,7 +183,8 @@ def cirqa(story):
 <div class="abs" style="left:54px;right:54px;top:1170px;display:flex;align-items:center;justify-content:space-between">{price(99, acc, bg)}<div class="sub" style="font-size:30px;color:{acc};font-weight:900">يلبس بثانية</div></div>'''
     return G.doc(bg, ink, body, ink, CSS)
 
-ALL = {'goggles': goggles, 'mask': mask, 'fitbit': fitbit, 'lusail': lusail, 'rolex': rolex, 'cirqa': cirqa}
+ALL = {'goggles': goggles, 'mask': mask, 'fitbit': fitbit, 'rolex': rolex, 'cirqa': cirqa}
+import more; ALL.update(more.ALL)
 if __name__ == '__main__':
     for k in (sys.argv[1:] or ALL):
         G.STORY = False; G.shot(f'974-ad-dec-{k}-post', ALL[k](False))

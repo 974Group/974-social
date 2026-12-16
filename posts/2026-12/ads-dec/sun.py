@@ -1,6 +1,6 @@
 # One ad (post + story) per 974 sunglasses model in stock, 16 Dec 2026. All 319 QAR.
-# Owner's studio photos (uploads 974_GUARDS_*) where they exist; front mirror cutouts (clean edges) for the other three.
-# LUSAIL left out: owner said its cutouts look bad and there are no owner photos of it. ZUBARAH is at 0 stock.
+# Owner's studio photos (uploads 974_GUARDS_*) where they exist; DUKHAN/KHOR/PEARL photos (102-141) added 16 Dec.
+# LUSAIL: owner photos 1-14, 129-132 (sent 16 Dec). ZUBARAH is at 0 stock.
 import sys, os, glob
 sys.path.insert(0, '/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); import gen as G
 D = os.path.dirname(os.path.abspath(__file__)); G.OUT = D + '/out'; os.makedirs(G.OUT, exist_ok=True)
@@ -31,10 +31,13 @@ M = [
  ('fuwairit', 'FUWAIRIT', '26.04° N', 'MADE TO BRAVE', '#120A1E', '#FF5A3C', '#fff', 'نار بالشمس.. صافية بالظل', 'خفيفة.. وتبيّن من بعيد', G21[:3] + [G21[3]], ('p', 125), 124),
  ('sealine', 'SEALINE', '24.85° N', 'MADE TO WANDER', '#1C1410', '#F26A1B', '#fff', 'برتقالي يشد العين', 'من الظل للشمس.. تتلوّن', G21, ('p', 88), ('band', 123)),
  ('doha', 'DOHA', '25.28° N', 'MADE TO FOCUS', '#521A37', '#F3C6DA', '#521A37', 'وردي.. بكل ثقة', 'خفيفة على وجهك', F26[:2] + ['عدسة وردية'], ('p', 143), 142),
- ('dukhan', 'DUKHAN', '25.42° N', 'MADE TO ENDURE', '#0E3B36', '#6FD6C2', '#0E3B36', 'فضّي يعكس الشمس', 'ما تحس فيها', G21, ('c', 'dukhan-mirror'), None),
- ('khor', 'KHOR AL ADAID', '24.63° N', 'MADE TO DISCOVER', '#2A1446', '#B57BE6', '#fff', 'بنفسجي.. للي يحب يتميّز', 'لون ما يتكرر', G21, ('c', 'khor-mirror'), None),
- ('pearl', 'THE PEARL', '25.37° N', 'MADE TO PROTECT', '#14361A', '#E3F23A', '#14361A', 'أصفر وأزرق.. طاقة على وجهك', 'عدستها تغمق بالشمس', G21, ('c', 'pearl-mirror'), None),
+ ('lusail', 'LUSAIL', '25.42° N', 'MADE TO LEAD', '#111214', '#E4D84A', '#111214', 'رمادي هادي.. وحماية بلا حدود', 'جرّبها تحت الشمس', F26, ('p', 131), ('band', 8)),
+ ('dukhan', 'DUKHAN', '25.42° N', 'MADE TO ENDURE', '#0A332C', '#3FD8A6', '#0A332C', 'أخضر نعناعي.. خفيف على عينك', 'صافية بالظل.. تغمق بالشمس', G21, ('p', 138), 141),
+ ('khor', 'KHOR AL ADAID', '24.63° N', 'MADE TO DISCOVER', '#2A1446', '#C58BF0', '#2A1446', 'بنفسجي.. للي يحب يتميّز', 'لون ما يتكرر', G21, ('p', 137), 133),
+ ('pearl', 'THE PEARL', '25.37° N', 'MADE TO PROTECT', '#06142E', '#E3F23A', '#06142E', 'أصفر وأزرق.. طاقة على وجهك', 'عدستها تغمق بالشمس', G21, ('p', 118), 115),
 ]
+
+SHIFT = {'khor': 80}   # story photo nudged down so the lens clears the coordinate
 
 def post(m):
     k, NAME, co, tag, dk, ac, onac, h, _, ch, src, _s = m
@@ -68,7 +71,8 @@ def story(m):
 <div class="abs" style="left:0;top:1180px;width:1080px;height:120px;background:linear-gradient(180deg,{dk}00,{dk})"></div>'''
         hero = ''
     elif sp:
-        bk = f'''<div class="abs" style="inset:0;background:url({GP(sp)}) center/cover"></div>
+        dy = SHIFT.get(k, 0)
+        bk = f'''<div class="abs" style="inset:0;background:{dk}"></div><div class="abs" style="left:0;right:0;top:{dy}px;height:1920px;background:url({GP(sp)}) center/cover"></div>
 <div class="abs" style="left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,{dk}E6,{dk}00)"></div>
 <div class="abs" style="left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,{dk}00,{dk}F2 45%)"></div>'''
         hero = ''

@@ -76,6 +76,47 @@ body{{height:{H}px;background:#06150F}} .pf{{bottom:{pfb}px!important}}</style><
 <div class="abs" style="left:0;right:0;top:0;height:{int(H*.25)}px;background:linear-gradient(180deg,rgba(4,16,12,.7),rgba(4,16,12,0))"></div>
 <div class="abs" style="left:0;right:0;bottom:0;height:{int(H*.34)}px;background:linear-gradient(0deg,#06150F 25%,rgba(6,21,15,.8) 55%,rgba(6,21,15,0))"></div>
 {parts}<div class="pf">{G.payfoot.html()}</div></body></html>'''
+# ---------- v3: + Whoop fabric bands (Espresso, Pine Green) + face masks (Beige, Green) ----------
+R='/home/claude/974-social/'
+ITEMS=[('Espresso band', R+'products/whoop5-fabric/cut/espresso.png','99'),
+       ('Beige mask', R+'posts/2026-11/face-mask/src/cut/beige.png','39'),
+       ('Green mask', R+'posts/2026-11/face-mask/src/cut/green.png','39'),
+       ('Pine Green band', R+'products/whoop5-fabric/cut/pine-green.png','99')]
+def trim(p):
+    im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox())
+def scene3(kind):
+    if kind=='post':
+        W,H=1080,1350; bg=cover(D+'/bg-sand-post.png',W,H,.35)
+        c=bury(bg,BROWN,40,452,470,6,phase=.4); c=bury(c,GREEN,566,476,462,-6,phase=2.1)
+        row,iw,x0,step=772,178,52,252
+    else:
+        W,H=1080,1920; bg=cover(D+'/bg-sand-story.png',W,H,.0)
+        c=bury(bg,BROWN,30,700,500,6,phase=.4); c=bury(c,GREEN,556,726,494,-6,phase=2.1)
+        row,iw,x0,step=1070,206,38,256
+    for i,(n,f,pr) in enumerate(ITEMS):
+        c=bury(c,trim(f),x0+i*step,row,iw,(-5,4,-4,5)[i],sink=.22,phase=i*1.3)
+    p=f'{D}/scene3-{kind}.png'; c.convert('RGB').save(p); return p
+def page3(kind):
+    H=1350 if kind=='post' else 1920; img=scene3(kind); s=0 if kind=='post' else 1
+    t=[150,250][s]; pfb=[26,250][s]
+    lab=[1000,1318][s]; f=[1082,1420][s]; x0,step,iw=[(52,252,178),(38,256,206)][s]
+    labels=''.join(f'''<div class="abs" style="left:{x0+i*step-30}px;width:{iw+60}px;top:{lab}px;text-align:center"><div class="z" style="font-weight:300;font-size:12px;letter-spacing:3px;color:#fff;font-weight:400;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7)">{n}</div><div style="font-family:Poppins;font-weight:800;font-size:22px;color:#fff;direction:rtl;text-shadow:0 1px 6px rgba(0,0,0,.8)"><bdi dir="ltr">{pr}</bdi> <span style="font-family:Cairo;font-size:16px">ر.ق</span></div></div>''' for i,(n,_,pr) in enumerate(ITEMS))
+    parts=f'''<img class="abs" src="file://{G.LW}" style="left:50%;transform:translateX(-50%);top:{t-110}px;height:38px;opacity:.95">
+<div class="abs z" style="left:0;right:0;top:{t-50}px;font-weight:300;font-size:15px;letter-spacing:9px;color:#dff3ea">974 Group presents</div>
+<div class="abs z" style="left:0;right:0;top:{t}px;font-weight:200;font-size:{[92,100][s]}px;letter-spacing:{[14,16][s]}px;padding-left:14px;color:{MINT};line-height:1;text-shadow:0 0 30px rgba(120,220,180,.35)">Dunesday</div>
+<div class="abs z" style="left:0;right:0;top:{t+[128,140][s]}px;font-weight:300;font-size:22px;letter-spacing:14px;padding-left:14px;color:#fff">Dec <bdi dir="ltr">18</bdi> · <bdi dir="ltr">2026</bdi></div>
+{labels}
+<div class="abs z" style="left:0;right:0;top:{f}px;font-weight:300;font-size:21px;letter-spacing:6px;padding-left:6px;color:#fff"><span style="color:{SAND}">Brown Edition</span> &nbsp;×&nbsp; <span style="color:{MINT}">Green Edition</span> goggles</div>
+<div class="abs" style="left:0;right:0;top:{f+34}px;text-align:center;direction:rtl;color:#fff;font-weight:900;font-size:26px"><span style="font-family:Poppins;font-weight:900;font-size:56px;color:#fff"><bdi dir="ltr">319</bdi></span> ر.ق <span style="font-weight:700;font-size:22px;opacity:.85">للنظارة</span></div>'''
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{G.FONTS}{G.payfoot.css(1.0,text='#fff',label='#fff')}{CSS}
+body{{height:{H}px;background:#06150F}} .pf{{bottom:{pfb}px!important}}</style></head><body>
+<img class="abs" src="file://{img}" style="left:0;top:0;width:1080px;height:{H}px">
+<div class="abs" style="left:0;right:0;top:0;height:{int(H*.25)}px;background:linear-gradient(180deg,rgba(4,16,12,.7),rgba(4,16,12,0))"></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:{int(H*.3)}px;background:linear-gradient(0deg,#06150F 30%,rgba(6,21,15,.75) 60%,rgba(6,21,15,0))"></div>
+{parts}<div class="pf">{G.payfoot.html()}</div></body></html>'''
+
 if __name__=='__main__':
+    if sys.argv[1:]==['v3']:
+        G.shot('974-dunesday-v3-post',page3('post'),1350); G.shot('974-dunesday-v3-story',page3('story'),1920); sys.exit()
     G.shot('974-dunesday-v2-post',page('post'),1350)
     G.shot('974-dunesday-v2-story',page('story'),1920)

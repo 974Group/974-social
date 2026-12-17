@@ -29,7 +29,7 @@ def title(top,size):
     return f'''<div class="abs w" style="left:0;right:0;top:{top}px;font-size:{size}px;letter-spacing:{int(size*.34)}px;padding-left:{int(size*.34)}px;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35)">Brown</div>
 <div class="abs w" style="left:0;right:0;top:{top+int(size*1.18)}px;font-size:{int(size*.26)}px;letter-spacing:{int(size*.2)}px;padding-left:{int(size*.2)}px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)">Edition</div>'''
 def foot(top):
-    return f'''<div class="abs" style="left:0;right:0;top:{top}px;text-align:center;direction:rtl;color:#fff;font-weight:900;font-size:46px;line-height:1.1">لون البر.. <span style="color:{SAND}">على عيونك</span></div>
+    return f'''<div class="abs w" style="left:0;right:0;top:{top+6}px;font-size:30px;letter-spacing:9px;padding-left:9px;line-height:1.1;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.5)">Made for the <span style="color:{SAND}">dunes</span></div>
 <div class="abs bill" style="left:40px;right:40px;top:{top+64}px">{BILL}</div>
 <div class="abs" style="left:0;right:0;top:{top+88}px;text-align:center;direction:rtl;color:#fff;font-weight:900;font-size:26px"><span style="font-family:Poppins;font-weight:900;font-size:56px;color:{SAND}"><bdi dir="ltr">319</bdi></span> ر.ق</div>'''
 def post():

@@ -1,11 +1,11 @@
-# Back-in-stock winter goggles (17 Dec 2026): Gold, Orange, Colorful, Blue Edition, low quantities.
+# Back-in-stock winter goggles (17 Dec 2026): Gold, Orange, Colorful, Blue + Pink Edition (owner asked to add Pink), low quantities.
 # Idea: a Hamad-airport style split-flap ARRIVALS board, each goggle "LANDED" with how many seats are left.
 import sys, os
 sys.path.insert(0,'/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); import gen as G
 D=os.path.dirname(os.path.abspath(__file__)); G.OUT=D+'/out'; os.makedirs(G.OUT,exist_ok=True)
 MD='#51022D'; M='#720842'; Y='#FFC531'; GOLD='#C9A24B'
 ROWS=[('gold','GOLD','GLD','LIMITED','#E8C24A'),('orange','ORANGE','ORG','LIMITED','#FF6A2A'),
-      ('colorful','COLORFUL','CLR','LAST 5','#7CD957'),('blue','BLUE','BLU','LAST 5','#3D7BFF')]
+      ('colorful','COLORFUL','CLR','LAST 5','#7CD957'),('blue','BLUE','BLU','LAST 5','#3D7BFF'),('pink','PINK','PNK','LAST 4','#FF5CA8')]
 def flap(txt,n,size,col=Y):
     txt=txt.ljust(n)[:n]
     return '<span class="fl">'+''.join(f'<i style="width:{size*.72:.0f}px;height:{size*1.28:.0f}px;font-size:{size}px;color:{col}">{c if c!=" " else "&nbsp;"}</i>' for c in txt)+'</span>'
@@ -26,7 +26,7 @@ def board(top,rowh,s=1.0):
 <img class="gog" src="file://{D}/src/{k}-cut.png" style="left:20px;top:{y}px;width:{int(250*s)}px;height:{rowh-12}px">
 <div style="position:absolute;left:{int(290*s)}px;top:{y+8}px">{flap(name,8,int(34*s))}<div style="margin-top:8px">{flap('974-'+code,7,int(22*s),'#fff')}</div></div>
 <div style="position:absolute;right:28px;top:{y+8}px;text-align:right">{flap('LANDED',6,int(26*s),'#5BE37D')}<div style="margin-top:8px">{flap(left,7,int(26*s),Y if left!='LIMITED' else '#fff')}</div></div>'''
-    return f'<div class="fboard" style="left:40px;right:40px;top:{top}px;height:{64+4*rowh+10}px">{head}{rows}</div>'
+    return f'<div class="fboard" style="left:40px;right:40px;top:{top}px;height:{64+len(ROWS)*rowh+10}px">{head}{rows}</div>'
 def header(top):
     return f'''<div class="abs" style="left:56px;right:56px;top:{top}px;display:flex;justify-content:space-between;align-items:center">
   <img src="file://{G.LW}" style="height:40px">
@@ -44,11 +44,11 @@ def price(top):
 </div>'''
 def post():
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 50% 40%,{M},{MD} 75%)"></div><!--/bk-->
-{header(40)}{title(110,54)}{board(290,170)}{price(1070)}'''
+{header(40)}{title(110,54)}{board(286,136)}{price(1066)}'''
     return G.doc(MD,'#fff',body,pf_ink='#fff',extra=G.CTA_CSS+CSS)
 def story():
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 50% 40%,{M},{MD} 75%)"></div><!--/bk-->
-{header(-130)}{title(-40,60)}{board(170,205,1.08)}{price(1100)}'''
+{header(-130)}{title(-40,60)}{board(170,180,1.08)}{price(1170)}'''
     return G.doc(MD,'#fff',body,pf_ink='#fff',extra=G.CTA_CSS+CSS)
 if __name__=='__main__':
     G.STORY=False; G.shot('974-goggles-back-post',post(),1350)

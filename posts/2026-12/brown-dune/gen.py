@@ -17,7 +17,7 @@ body{{height:{H}px;background:{CH}}} .pf{{bottom:{pf_bottom}px!important}}</styl
 <div class="abs" style="left:0;right:0;bottom:0;height:{int(H*.5)}px;background:linear-gradient(0deg,{CH} 22%,rgba(30,20,14,.85) 50%,rgba(30,20,14,0))"></div>
 <div class="abs grain" style="inset:0"></div>
 {parts}<div class="pf">{G.payfoot.html()}</div></body></html>'''
-GOG=f'file://{D}/cut-brown.png'
+GOG='file:///home/claude/974-social/assets/brown-goggles/brown-edition-cut.png'  # owner master file, 17 Dec
 def gog(top,width):
     return f'''<div class="abs" style="left:50%;top:{top+int(width*.62)}px;width:{int(width*.9)}px;height:60px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.65),rgba(0,0,0,0))"></div>
 <img class="abs" src="{GOG}" style="left:50%;top:{top}px;width:{width}px;transform:translateX(-50%);filter:drop-shadow(0 30px 30px rgba(0,0,0,.5)) sepia(.12)">'''

@@ -4,7 +4,7 @@ sys.path.insert(0,'/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); 
 D=os.path.dirname(os.path.abspath(__file__))
 C=[('onyx','Onyx','Black × Smoke mirror','أسود كامل وعدسة دخانية','الأسود رقم 1 عندنا: 245 ماسك أسود و90 نظارة Summer سودا'),
    ('lusail','Graphite','Grey × Gunmetal mirror','رمادي، سير رصاصي وفضي بخطوط ذهبية مايلة','الرمادي اللون الثاني: Summer رمادي 82 · الماسك الرمادي 123'),
-   ('maroon','Qatar Maroon','White × Maroon mirror','فريم أبيض وعدسة عنابي عاكسة، سير بحافة العلم','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
+   ('maroon','Qatar Maroon','White × Maroon mirror','فريم أبيض وعدسة عنابي عاكسة، سير بحافة العلم و«قطر في القلب»','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
    ('pearl','Pearl','White × Ice-blue mirror','أبيض وعدسة آيس بلو','الأبيض: 153 ماسك · Ice blue سيليكون 161'),
    ('rose','Rose Dune','Pink × Rose-gold','وردي وعدسة روز وخطوط متشققة','وردي: ماسك 49 · Fitbit Blush Pink 78'),
    ('night','Night Ride','Black × Clear-smoke','أسود وعدسة فاتحة لليل وشريط عاكس','الناس تبي عدسة لليل: MX Clear 104 · Photochromic 43')]
@@ -21,7 +21,7 @@ h1{{direction:rtl;text-align:right;color:#720842;font-weight:900;font-size:62px;
 .cd{{background:#fff;border-radius:26px;padding:22px 24px 24px;box-shadow:0 8px 24px rgba(0,0,0,.05)}}
 .no{{font-family:Poppins;font-weight:700;color:#720842;font-size:30px}}
 .mk{{height:230px;display:flex;align-items:center;justify-content:center}} .mk img{{max-width:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))}}
-.st{{border-radius:8px;overflow:hidden;height:46px;margin-top:6px}} .st img{{width:200%;height:100%;object-fit:cover;object-position:left}}
+.st{{border-radius:8px;overflow:hidden;margin-top:6px}} .st img{{width:100%;height:auto;display:block}}
 .nm{{font-family:Poppins;font-size:19px;color:#333;margin-top:14px}} .nm b{{color:#111}}
 .ar{{direction:rtl;text-align:right;color:#666;font-size:19px;margin-top:2px}}
 .why{{direction:rtl;text-align:right;font-size:16px;color:#51022D;background:#F7EEF2;border-radius:10px;padding:6px 10px;margin-top:10px}} .why span{{font-weight:900}}

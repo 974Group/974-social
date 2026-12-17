@@ -104,7 +104,7 @@ def page3(kind):
     parts=f'''<img class="abs" src="file://{G.LW}" style="left:50%;transform:translateX(-50%);top:{t-110}px;height:38px;opacity:.95">
 <div class="abs z" style="left:0;right:0;top:{t-50}px;font-weight:300;font-size:15px;letter-spacing:9px;color:#dff3ea">974 Group presents</div>
 <div class="abs z" style="left:0;right:0;top:{t}px;font-weight:200;font-size:{[92,100][s]}px;letter-spacing:{[14,16][s]}px;padding-left:14px;color:{MINT};line-height:1;text-shadow:0 0 30px rgba(120,220,180,.35)">Dunesday</div>
-<div class="abs z" style="left:0;right:0;top:{t+[128,140][s]}px;font-weight:300;font-size:22px;letter-spacing:14px;padding-left:14px;color:#fff">Dec <bdi dir="ltr">18</bdi> · <bdi dir="ltr">2026</bdi></div>
+<div class="abs z" style="left:0;right:0;top:{t+[128,140][s]}px;font-weight:300;font-size:22px;letter-spacing:14px;padding-left:14px;color:#fff">Dec <bdi dir="ltr">17</bdi> · <bdi dir="ltr">2026</bdi></div>
 {labels}
 <div class="abs z" style="left:0;right:0;top:{f}px;font-weight:300;font-size:21px;letter-spacing:6px;padding-left:6px;color:#fff"><span style="color:{SAND}">Brown Edition</span> &nbsp;×&nbsp; <span style="color:{MINT}">Green Edition</span> goggles</div>
 <div class="abs" style="left:0;right:0;top:{f+34}px;text-align:center;direction:rtl;color:#fff;font-weight:900;font-size:26px"><span style="font-family:Poppins;font-weight:900;font-size:56px;color:#fff"><bdi dir="ltr">319</bdi></span> ر.ق <span style="font-weight:700;font-size:22px;opacity:.85">للنظارة</span></div>'''

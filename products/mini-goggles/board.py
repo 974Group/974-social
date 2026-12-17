@@ -3,7 +3,7 @@ import os, subprocess, sys
 sys.path.insert(0,'/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); import gen as G
 D=os.path.dirname(os.path.abspath(__file__))
 C=[('onyx','Onyx','Black × Smoke mirror','أسود كامل وعدسة دخانية','الأسود رقم 1 عندنا: 245 ماسك أسود و90 نظارة Summer سودا'),
-   ('lusail','Graphite','Grey × Gunmetal mirror','رمادي، سير رصاصي وفضي مقسوم بخط ذهبي و 974 كبيرة','الرمادي اللون الثاني: Summer رمادي 82 · الماسك الرمادي 123'),
+   ('lusail','Graphite','Grey × Gunmetal mirror','رمادي، سير رصاصي وفضي بخطوط ذهبية مايلة','الرمادي اللون الثاني: Summer رمادي 82 · الماسك الرمادي 123'),
    ('dune','Dune Sadu','Brown × Bronze','بني وعدسة برونزية، سير بنقشة السدو','Brown Edition 71 حبة · الماسك البني 60'),
    ('maroon','Qatar Maroon','White × Maroon mirror','فريم أبيض وعدسة عنابي عاكسة، سير بحافة العلم','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
    ('pearl','Pearl','White × Ice-blue mirror','أبيض وعدسة آيس بلو','الأبيض: 153 ماسك · Ice blue سيليكون 161'),

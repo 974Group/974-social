@@ -33,9 +33,7 @@ def strap_print(k):
         d.rectangle([0,0,SW,SHh],fill='#2E3136')
         d.polygon([(0,0),(190,0),(110,SHh),(0,SHh)],fill='#B9BDC3')
         d.polygon([(212,0),(250,0),(170,SHh),(132,SHh)],fill='#C9A24B')
-        d.text((280,18),'974',font=font(PB,88),fill=(200,204,210,255))
-        d.text((470,56),'A QATARI BRAND',font=font(PB,26),fill=(185,189,195,170))
-        for x in range(1000,SW,240): d.polygon([(x,0),(x+30,0),(x-50,SHh),(x-80,SHh)],fill='#C9A24B')
+        for x in range(520,SW,240): d.polygon([(x,0),(x+30,0),(x-50,SHh),(x-80,SHh)],fill='#C9A24B')
     elif k=='dune':     # Sadu weave (Gulf Bedouin weaving) in brown / cream / rust
         d.rectangle([0,0,SW,SHh],fill='#4A3324')
         d.rectangle([0,0,SW,14],fill='#EBD8B5'); d.rectangle([0,SHh-14,SW,SHh],fill='#EBD8B5')

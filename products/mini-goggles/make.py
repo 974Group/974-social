@@ -49,10 +49,6 @@ def strap_print(k):
         tw=40
         for x in range(0,SW,tw): d.polygon([(x,0),(x+tw,0),(x+tw/2,30)],fill='#F4F1F2')
         im.alpha_composite(logo(56),(70,62)); im.alpha_composite(logo(56),(SW-260,62))
-        fq=ImageFont.truetype('/home/claude/fonts/Cairo.ttf',46,layout_engine=ImageFont.Layout.RAQM)
-        try: fq.set_variation_by_axes([900,0])
-        except Exception: pass
-        d.text((240,52),'قطر في القلب',font=fq,fill=(244,241,242,235),direction='rtl',language='ar')
     elif k=='pearl':
         d.rectangle([0,0,SW,SHh],fill='#F2F4F6')
         for j in range(4):

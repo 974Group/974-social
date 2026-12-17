@@ -4,7 +4,7 @@ sys.path.insert(0,'/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); 
 D=os.path.dirname(os.path.abspath(__file__))
 C=[('onyx','Onyx','Black × Smoke mirror','أسود كامل وعدسة دخانية','الأسود رقم 1 عندنا: 245 ماسك أسود و90 نظارة Summer سودا'),
    ('lusail','Graphite','Grey × Gunmetal mirror','رمادي، سير رصاصي وفضي بخطوط ذهبية مايلة','الرمادي اللون الثاني: Summer رمادي 82 · الماسك الرمادي 123'),
-   ('maroon','Qatar Maroon','White × Maroon mirror','فريم أبيض وعدسة عنابي عاكسة، سير بحافة العلم و«قطر في القلب»','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
+   ('maroon','Qatar Maroon','White × Maroon mirror','فريم أبيض وعدسة عنابي عاكسة، سير بحافة العلم وشعار 974','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
    ('pearl','Pearl','White × Ice-blue mirror','أبيض وعدسة آيس بلو','الأبيض: 153 ماسك · Ice blue سيليكون 161'),
    ('rose','Rose Dune','Pink × Rose-gold','وردي وعدسة روز وخطوط متشققة','وردي: ماسك 49 · Fitbit Blush Pink 78'),
    ('night','Night Ride','Black × Clear-smoke','أسود وعدسة فاتحة لليل وشريط عاكس','الناس تبي عدسة لليل: MX Clear 104 · Photochromic 43')]

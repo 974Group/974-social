@@ -79,7 +79,7 @@ body{{height:{H}px;background:#06150F}} .pf{{bottom:{pfb}px!important}}</style><
 # ---------- v3: + Whoop fabric bands (Espresso, Pine Green) + face masks (Beige, Green) ----------
 R='/home/claude/974-social/'
 ITEMS=[('Espresso band', R+'products/whoop5-fabric/cut/espresso.png','99'),
-       ('Beige mask', R+'posts/2026-11/face-mask/src/cut/beige.png','39'),
+       ('Khaki mask', R+'posts/2026-11/face-mask/src/cut/khaki.png','39'),
        ('Green mask', R+'posts/2026-11/face-mask/src/cut/green.png','39'),
        ('Pine Green band', R+'products/whoop5-fabric/cut/pine-green.png','99')]
 def trim(p):

@@ -80,7 +80,7 @@ body{{height:{H}px;background:#06150F}} .pf{{bottom:{pfb}px!important}}</style><
 R='/home/claude/974-social/'
 ITEMS=[('Espresso band', R+'products/whoop5-fabric/cut/espresso.png','99'),
        ('Brown mask', R+'posts/2026-11/face-mask/src/cut/brown.png','39'),
-       ('Army green mask', R+'posts/2026-11/face-mask/src/cut/armygreen.png','39'),
+       ('Green mask', R+'posts/2026-11/face-mask/src/cut/green.png','39'),
        ('Pine Green band', R+'products/whoop5-fabric/cut/pine-green.png','99')]
 def trim(p):
     im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox())

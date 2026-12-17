@@ -24,7 +24,7 @@ def gog(top,width):
 BILL='''MAGNETIC DAY &amp; NIGHT LENSES · ANTI-FOG · SAND &amp; DUST PROOF'''
 def head(top):
     return f'''<img class="abs" src="file://{G.LW}" style="left:50%;transform:translateX(-50%);top:{top}px;height:38px;opacity:.95">
-<div class="abs w" style="left:0;right:0;top:{top+62}px;font-size:16px;letter-spacing:10px;opacity:.85">974 Guards presents</div>'''
+<div class="abs w" style="left:0;right:0;top:{top+62}px;font-size:16px;letter-spacing:10px;opacity:.85">974 Group presents</div>'''
 def title(top,size):
     return f'''<div class="abs w" style="left:0;right:0;top:{top}px;font-size:{size}px;letter-spacing:{int(size*.34)}px;padding-left:{int(size*.34)}px;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35)">Brown</div>
 <div class="abs w" style="left:0;right:0;top:{top+int(size*1.18)}px;font-size:{int(size*.26)}px;letter-spacing:{int(size*.2)}px;padding-left:{int(size*.2)}px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)">Edition</div>'''

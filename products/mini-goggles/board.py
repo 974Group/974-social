@@ -3,11 +3,11 @@ import os, subprocess, sys
 sys.path.insert(0,'/home/claude/974-social/posts/2026-11/ig-ads-best-sellers'); import gen as G
 D=os.path.dirname(os.path.abspath(__file__))
 C=[('onyx','Onyx','Black × Smoke mirror','أسود كامل وعدسة دخانية','الأسود رقم 1 عندنا: 245 ماسك أسود و90 نظارة Summer سودا'),
-   ('lusail','Lusail Grey','Grey × Silver mirror','رمادي وعدسة فضية مراية','الرمادي اللون الثاني: Summer رمادي 82 · LUSAIL أكثر نظارة شمسية'),
-   ('dune','Dune','Brown × Bronze','بني وعدسة برونزية وخطوط كثبان','Brown Edition 71 حبة · الماسك البني 60'),
-   ('maroon','Qatar Maroon','Maroon × Gold mirror','عنابي وعدسة ذهبية وحافة العلم','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
+   ('lusail','Lusail Grey','Grey × Gunmetal mirror','رمادي، سير رصاصي وفضي مقسوم بخط ذهبي و LUSAIL كبيرة','الرمادي اللون الثاني: Summer رمادي 82 · LUSAIL أكثر نظارة شمسية'),
+   ('dune','Dune Sadu','Brown × Bronze','بني وعدسة برونزية، سير بنقشة السدو','Brown Edition 71 حبة · الماسك البني 60'),
+   ('maroon','Qatar Maroon','White × Maroon mirror','فريم أبيض وعدسة عنابي عاكسة، سير بحافة العلم','العنابي أكثر لون ينباع: 394 سير سيليكون عنابي'),
    ('pearl','Pearl','White × Ice-blue mirror','أبيض وعدسة آيس بلو','الأبيض: 153 ماسك · Ice blue سيليكون 161'),
-   ('sealine','Sealine','Navy × Blue mirror','كحلي وعدسة زرقا وموج','ماسك Navy 52 و Baby blue 53'),
+   ('sealine','Sealine','Navy × Blue mirror','كحلي وعدسة زرقا، سير أسهم سبورت','ماسك Navy 52 و Baby blue 53'),
    ('rose','Rose Dune','Pink × Rose-gold','وردي وعدسة روز وخطوط متشققة','وردي: ماسك 49 · Fitbit Blush Pink 78'),
    ('night','Night Ride','Black × Clear-smoke','أسود وعدسة فاتحة لليل وشريط عاكس','الناس تبي عدسة لليل: MX Clear 104 · Photochromic 43')]
 cards=''.join(f'''<div class="cd"><div class="no">{i+1:02d}</div>

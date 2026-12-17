@@ -29,30 +29,39 @@ def strap_print(k):
         d.rectangle([0,0,SW,SHh],fill='#111113')
         for x in range(-40,SW,150):
             l=logo(44,(42,42,46)); im.alpha_composite(l,(x,48 if (x//150)%2 else 20));
-    elif k=='lusail':
-        d.rectangle([0,0,SW,SHh],fill='#6E7177')
-        for x in range(-200,SW+200,26): d.line([(x,0),(x+90,SHh)],fill=(255,255,255,40),width=3)
-        d.text((60,48),'LUSAIL  25.42° N',font=font(PB,34),fill=(255,255,255,210))
-    elif k=='dune':
-        d.rectangle([0,0,SW,SHh],fill='#C9A57A')
-        for j in range(7):
-            pts=[(x,18+j*20+8*math.sin(x/90+j)) for x in range(0,SW+10,10)]; d.line(pts,fill=(120,80,45,150),width=3)
+    elif k=='lusail':   # colour-block: light grey / graphite split on a gold diagonal, big LUSAIL type
+        d.rectangle([0,0,SW,SHh],fill='#2E3136')
+        d.polygon([(0,0),(190,0),(110,SHh),(0,SHh)],fill='#B9BDC3')
+        d.polygon([(212,0),(250,0),(170,SHh),(132,SHh)],fill='#C9A24B')
+        d.text((22,38),'974',font=font(PB,50),fill='#2E3136')
+        d.text((270,18),'LUSAIL',font=font(PB,88),fill=(200,204,210,255))
+        d.text((640,54),'25.42° N  51.49° E',font=font(PB,26),fill=(185,189,195,170))
+        for x in range(1000,SW,240): d.polygon([(x,0),(x+30,0),(x-50,SHh),(x-80,SHh)],fill='#C9A24B')
+    elif k=='dune':     # Sadu weave (Gulf Bedouin weaving) in brown / cream / rust
+        d.rectangle([0,0,SW,SHh],fill='#4A3324')
+        d.rectangle([0,0,SW,14],fill='#EBD8B5'); d.rectangle([0,SHh-14,SW,SHh],fill='#EBD8B5')
+        d.rectangle([0,18,SW,24],fill='#A4552A'); d.rectangle([0,SHh-24,SW,SHh-18],fill='#A4552A')
+        for x in range(0,SW,70):
+            cx,cy=x+35,SHh/2
+            d.polygon([(cx,cy-36),(cx+30,cy),(cx,cy+36),(cx-30,cy)],fill='#EBD8B5')
+            d.polygon([(cx,cy-20),(cx+16,cy),(cx,cy+20),(cx-16,cy)],fill='#A4552A')
+            d.polygon([(cx,cy-7),(cx+6,cy),(cx,cy+7),(cx-6,cy)],fill='#4A3324')
+            for dy in (-1,1): d.polygon([(x,cy+dy*40),(x+8,cy+dy*30),(x+16,cy+dy*40)],fill='#C88A45')
     elif k=='maroon':
         d.rectangle([0,0,SW,SHh],fill='#720842')
         tw=40
         for x in range(0,SW,tw): d.polygon([(x,0),(x+tw,0),(x+tw/2,30)],fill='#F4F1F2')
         im.alpha_composite(logo(56),(70,62)); im.alpha_composite(logo(56),(SW-260,62))
-        d.text((420,70),'A QATARI BRAND',font=font(PB,30),fill=(244,241,242,200))
+        d.text((250,72),'A QATARI BRAND',font=font(PB,28),fill=(244,241,242,200))
     elif k=='pearl':
         d.rectangle([0,0,SW,SHh],fill='#F2F4F6')
         for j in range(4):
             pts=[(x,30+j*26+10*math.sin(x/60+j*1.3)) for x in range(0,SW+10,8)]; d.line(pts,fill=(120,190,225,200),width=4)
-    elif k=='sealine':
-        g=np.linspace(0,1,SW)[None,:,None]; a=hx('#0E2A4F'); b=hx('#7EC3EA')
-        arr=(a*(1-g)+b*g)*np.ones((SHh,1,1)); im=Image.fromarray((arr*255).astype('uint8')).convert('RGBA'); d=ImageDraw.Draw(im)
-        for j in range(3):
-            pts=[(x,40+j*30+12*math.sin(x/110+j)) for x in range(0,SW+10,10)]; d.line(pts,fill=(255,255,255,120),width=3)
-        im.alpha_composite(logo(50),(SW-230,46))
+    elif k=='sealine':  # navy with baby-blue speed chevrons
+        d.rectangle([0,0,SW,SHh],fill='#0E2A4F')
+        for x in range(-60,SW,64):
+            d.polygon([(x,8),(x+26,8),(x+62,SHh/2),(x+26,SHh-8),(x,SHh-8),(x+36,SHh/2)],fill='#7EC3EA' if (x//64)%3 else '#FFFFFF')
+        d.rectangle([0,0,SW,6],fill='#7EC3EA'); d.rectangle([0,SHh-6,SW,SHh],fill='#7EC3EA')
     elif k=='rose':
         d.rectangle([0,0,SW,SHh],fill='#EBA9BE')
         rng=np.random.default_rng(4)
@@ -69,14 +78,15 @@ def strap_print(k):
 # ---------- colourways ----------
 CW={ # frame, lens mirror A->B, strap key, tab colour, tab ink
  'onyx':   ('#151517',('#26262A','#5A5D66'),'#1E1E21','#FFFFFF'),
- 'lusail': ('#5F636A',('#BFD9EE','#E9F3FA'),'#2B2D31','#FFFFFF'),
- 'dune':   ('#4A3324',('#7A4A22','#C88A45'),'#4A3324','#EBD8B5'),
- 'maroon': ('#3A0620',('#B8862E','#F0CF6A'),'#F4F1F2','#720842'),
+ 'lusail': ('#9AA0A7',('#24272C','#7E858F'),'#C9A24B','#2E3136'),
+ 'dune':   ('#4A3324',('#7A4A22','#C88A45'),'#EBD8B5','#4A3324'),
+ 'maroon': ('#EEF0F2',('#4A0628','#B0123E'),'#720842','#FFFFFF'),
  'pearl':  ('#E9ECEF',('#4FA7D8','#B9E3F6'),'#0E2A4F','#FFFFFF'),
  'sealine':('#132A4A',('#1E5BB8','#5DB7F0'),'#7EC3EA','#0E2A4F'),
  'rose':   ('#E7A2B8',('#C96A86','#F3B49C'),'#FFFFFF','#C2446E'),
  'night':  ('#0E0E10',('#8C949E','#C7CDD3'),'#C9CDD3','#0B0B0D'),
 }
+MIRROR={'maroon','lusail'}
 SY0,SY1,SX0,SX1=405,525,486,760     # strap bounding box in src
 def recolour(k):
     fcol,(la,lb),tab,ink=CW[k]
@@ -96,6 +106,10 @@ def recolour(k):
     grad=hx(la)*(1-t)+hx(lb)*t
     ll=L/np.median(L[LENS]); ls=np.clip(ll,0.55,1.6)[...,None]
     lcol=np.clip(grad*ls*np.ones((H,1,1)),0,1)
+    if k in MIRROR:
+        yy,xx=np.mgrid[0:H,0:W]; band=np.exp(-((xx-x0)-(yy-ys.min())*0.9-(x1-x0)*0.42)**2/(2*28**2))[...,None]
+        hi=np.clip((ll-1.05)*1.6,0,1)[...,None]
+        lcol=np.clip(lcol*(1-0.55*band)+0.55*band+hi*0.6,0,1)
     out[LENS]=lcol[LENS]
     # strap: flat print laid along the strap box, times the strap's own shading
     pr=strap_print(k).convert('RGB')

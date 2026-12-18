@@ -86,3 +86,19 @@ def r3():  # Halftone: black dots fading out toward the centre
 for k,f in [('g1',g1),('g2',g2),('g3',g3),('b1',b1),('b2',b2),('b3',b3),('r1',r1),('r2',r2),('r3',r3)]:
     im=weave(f()); im.resize((SW//S,SH//S),Image.LANCZOS).save(f'strap_{k}.png')
 print('ok')
+
+# ---- owner picks 18 Dec ----
+def w1():  # White Dune Lines (g1 layout on white, ice-blue + grey lines)
+    im,d=base('#F1F2F4')
+    for j in range(-6,16):
+        pts=[(x, SH*0.5+j*26*S+28*S*math.sin(x/(260*S)+j*0.5)+12*S*math.sin(x/(90*S)+j)) for x in range(0,SW+8,8)]
+        d.line(pts,fill=(200,204,210,255) if j%3 else (126,195,234,255),width=3*S)
+    stamp(im,(150,156,164)); return im
+def r_static():  # Static from black #3, on the red strap
+    im,d=base('#E3261E'); rng=np.random.default_rng(9)
+    for _ in range(70):
+        y=rng.integers(0,SH); x=rng.integers(0,SW); w=rng.integers(40,520)*S//2; h=rng.integers(2,7)*S
+        d.rectangle([x,y,x+w,y+h],fill=(150,18,14,255) if rng.random()<.75 else (255,255,255,255))
+    clear(im,'#E3261E'); stamp(im,(255,255,255)); return im
+for k,f in [('w1',w1),('r_static',r_static)]:
+    im=weave(f()); im.resize((SW//S,SH//S),Image.LANCZOS).save(f'strap_{k}.png')

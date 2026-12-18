@@ -18,7 +18,7 @@ CSS='''.abs{position:absolute}
 .pr{direction:rtl;font-weight:900;color:#151515} .pr bdi{font-family:Poppins}
 .tg{display:inline-block;border-radius:30px;padding:4px 18px 8px;font-weight:800;font-size:22px;color:#fff}'''
 def box(c,x,y,w):
-    h=w*2452/1066; sw=w*231/1066
+    h=w*2452/1066; sw=w*231/1066*1.15; w=w*0.8
     return f'''<div class="shadow" style="left:{x-10}px;top:{y+h-18}px;width:{w+sw+40}px;height:40px"></div>
 <div class="scene" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="box" style="width:{w}px;height:{h}px">
 <img class="bf" src="file://{D}/src/box-front-{c}.png" style="width:{w}px;height:{h}px">

@@ -68,7 +68,7 @@ def strap_print(k):
     elif k=='night':
         d.rectangle([0,0,SW,SHh],fill='#0B0B0D')
         d.rectangle([0,56,SW,84],fill='#C9CDD3')
-        d.text((60,58),'NIGHT RIDE · 974 · NIGHT RIDE · 974 · NIGHT RIDE',font=font(PF,20),fill='#0B0B0D')
+        for x in range(60,SW,330): d.text((x,58),'NIGHT RIDE · 974 ·',font=font(PF,20),fill='#0B0B0D')
     return im
 
 # ---------- colourways ----------

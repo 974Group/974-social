@@ -18,7 +18,7 @@ CSS='''.abs{position:absolute}
 .pr{direction:rtl;font-weight:900;color:#151515} .pr bdi{font-family:Poppins}
 .tg{display:inline-block;border-radius:30px;padding:4px 18px 8px;font-weight:800;font-size:22px;color:#fff}'''
 def box(c,x,y,w):
-    h=w*2452/1066; sw=w*231/1066*1.15; w=w*0.8
+    h=w*2452/796; sw=w*231/796
     return f'''<div class="shadow" style="left:{x-10}px;top:{y+h-18}px;width:{w+sw+40}px;height:40px"></div>
 <div class="scene" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="box" style="width:{w}px;height:{h}px">
 <img class="bf" src="file://{D}/src/box-front-{c}.png" style="width:{w}px;height:{h}px">
@@ -28,7 +28,7 @@ def post():
     for i,(k,en,ar,bg,ac) in enumerate(C):
         y=300+i*300
         rows+=f'''<div class="strip" style="top:{y}px;height:280px;background:{bg}"></div>
-{box(k,90,y+18,108)}
+{box(k,100,y+18,82)}
 <img class="band" src="file://{D}/src/band-{k}.png" style="left:265px;top:{y+22}px;width:225px">
 <div class="abs" style="right:80px;top:{y+50}px;text-align:right">
  <div class="en" style="color:{ac}">{en.upper()}</div>
@@ -46,7 +46,7 @@ def story():
     for i,(k,en,ar,bg,ac) in enumerate(C):
         x=55+i*335
         sh+=f'''<div class="abs" style="left:{x}px;top:300px;width:310px;height:960px;border-radius:30px;background:{bg}"></div>
-{box(k,x+70,340,150)}
+{box(k,x+95,340,112)}
 <img class="band" src="file://{D}/src/band-{k}.png" style="left:{x+30}px;top:745px;width:250px">
 <div class="abs" style="left:{x}px;width:310px;top:1050px;text-align:center"><div class="en" style="color:{ac}">{en.upper()}</div><div class="arn" style="font-size:40px">{ar}</div><div class="pr" style="font-size:36px;margin-top:6px"><bdi>99</bdi> ر.ق</div></div>'''
     body=f'''<div class="bgx"></div><!--/bk-->

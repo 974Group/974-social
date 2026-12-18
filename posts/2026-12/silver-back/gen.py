@@ -18,35 +18,35 @@ CSS=f'''.abs{{position:absolute}} .s{{position:absolute;border-radius:50%;backgr
 .pr{{direction:rtl;font-weight:900;font-size:44px}} .pr bdi{{font-family:Poppins}} .pr s{{font-size:28px;opacity:.55;font-weight:600;margin-right:10px}}
 .tag{{display:inline-block;border-radius:30px;padding:4px 18px 8px;font-size:24px;font-weight:800}}'''
 def post():
-    bk=f'''<div class="day"></div><div class="night" style="clip-path:polygon(0 0,100% 0,100% 34%,0 74%)">{stars(1080,1000,70)}<div class="moon" style="left:110px;top:230px"></div></div><!--/bk-->'''
+    bk=f'''<div class="day"></div><div class="night" >{stars(1080,1350,110)}<div class="moon" style="left:110px;top:230px"></div></div><!--/bk-->'''
     body=bk+f'''
 <img class="abs" src="file://{G.LW}" style="left:60px;top:60px;height:44px">
 <div class="abs kick" style="right:60px;top:70px;color:#9FC9E8">BACK IN STOCK</div>
 <div class="abs h" style="right:60px;top:130px;color:#fff;font-size:150px">رجعت</div>
-<div class="abs h" style="right:62px;top:300px;color:#C9D7EE;font-size:40px;font-weight:700">بالعدستين.. لليل والنهار</div>
+<div class="abs h" style="right:62px;top:300px;color:#C9D7EE;font-size:40px;font-weight:700">العدسة الشفافة.. بخيارين</div>
 <div class="abs en" style="right:62px;top:362px;color:#9FC9E8">SILVER &amp; BLACK EDITION</div>
 <img class="gog" src="{CL}" style="left:30px;top:440px;width:470px">
 <div class="abs" style="left:60px;top:770px;color:#fff;text-align:left">
   <div class="en" style="color:#9FC9E8">CLEAR</div><div class="lab" style="direction:rtl">عدسة ليلية شفافة</div>
   <div class="pr" style="text-align:left"><bdi>379</bdi> ر.ق</div></div>
 <img class="gog" src="{IC}" style="right:30px;top:700px;width:500px">
-<div class="abs" style="right:60px;top:1045px;color:#0E2A4F;text-align:right">
-  <div class="en" style="color:#1E6FA8">CLEAR · ICE BLUE</div><div class="lab">شفافة بانعكاس أزرق</div>
+<div class="abs" style="right:60px;top:1045px;color:#fff;text-align:right">
+  <div class="en" style="color:#7EC3EA">CLEAR · ICE BLUE</div><div class="lab">شفافة بانعكاس أزرق</div>
   <div class="pr"><bdi>319</bdi> ر.ق<s><bdi>379</bdi></s></div></div>'''
-    return G.doc(NIGHT,'#fff',body,pf_ink='#0E2A4F',extra=CSS)
+    return G.doc(NIGHT,'#fff',body,pf_ink='#fff',extra=CSS)
 def story():
-    bk=f'''<div class="day"></div><div class="night" style="clip-path:polygon(0 0,100% 0,100% 48%,0 54%)">{stars(1080,1000,90)}<div class="moon" style="left:100px;top:470px"></div></div><!--/bk-->'''
+    bk=f'''<div class="day"></div><div class="night" >{stars(1080,1920,150)}<div class="moon" style="left:100px;top:470px"></div></div><!--/bk-->'''
     body=bk+f'''
 <img class="abs" src="file://{G.LW}" style="left:50%;transform:translateX(-50%);top:30px;height:40px">
-<div class="abs kick" style="left:0;right:0;text-align:center;top:95px;color:#9FC9E8">SILVER &amp; BLACK EDITION · BACK IN STOCK</div>
-<img class="gog" src="{CL}" style="left:280px;top:285px;width:520px">
-<div class="abs" style="left:0;right:0;top:645px;text-align:center;color:#fff">
+<div class="abs kick" style="left:0;right:0;text-align:center;top:95px;color:#9FC9E8">SILVER &amp; BLACK EDITION · CLEAR LENS</div>
+<img class="gog" src="{CL}" style="left:290px;top:360px;width:480px">
+<div class="abs" style="left:0;right:0;top:690px;text-align:center;color:#fff">
   <div class="lab">عدسة ليلية شفافة · <bdi style="font-family:Poppins">379</bdi> ر.ق</div></div>
-<div class="abs h" style="left:0;right:0;top:140px;text-align:center;font-size:130px;color:#fff">رجعت</div>
+<div class="abs h" style="left:0;right:0;top:140px;text-align:center;font-size:130px;color:#fff">رجعت</div><div class="abs h" style="left:0;right:0;top:300px;text-align:center;font-size:34px;font-weight:700;color:#C9D7EE">العدسة الشفافة.. بخيارين</div>
 <img class="gog" src="{IC}" style="left:260px;top:820px;width:560px">
-<div class="abs" style="left:0;right:0;top:1215px;text-align:center;color:#0E2A4F">
+<div class="abs" style="left:0;right:0;top:1215px;text-align:center;color:#fff">
   <div class="lab">شفافة بانعكاس أزرق · <bdi style="font-family:Poppins">319</bdi> ر.ق <s style="opacity:.5;font-size:26px"><bdi style="font-family:Poppins">379</bdi></s></div></div>'''
-    return G.doc(NIGHT,'#fff',body,pf_ink='#0E2A4F',extra=CSS)
+    return G.doc(NIGHT,'#fff',body,pf_ink='#fff',extra=CSS)
 if __name__=='__main__':
     G.STORY=False; G.shot('974-silver-back-post',post(),1350)
     G.STORY=True; G.shot('974-silver-back-story',story(),1920)

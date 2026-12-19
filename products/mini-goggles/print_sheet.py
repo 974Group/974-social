@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont
 F='/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'; FM='/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf'
 items=[('onyx','1. ONYX','Black frame / smoke mirror lens. Strap: black with tonal 974 repeat (dark grey ink). Side patch: frame colour, 974 printed in dark grey.'),
-       ('lusail','2. GRAPHITE','Grey frame / gunmetal mirror lens. Strap: light grey + graphite split by gold diagonal stripes. No text. Side patch: frame colour, 974 printed in gold.'),
+       ('lusail','2. GRAPHITE','Grey frame / gunmetal mirror lens. Strap: light grey + graphite split by gold diagonal stripes. No text. Side patch: frame colour, 974 printed in black.'),
        ('maroon','3. QATAR MAROON','White frame / deep maroon mirror lens. Strap: maroon, white serrated (Qatar flag) top edge, white 974 logos only. Side patch: frame colour, 974 printed in maroon.'),
        ('pearl','4. PEARL','White frame / ice-blue mirror lens. Strap: white with ice-blue wave lines. Side patch: frame colour, 974 printed in ice blue.'),
        ('rose','5. ROSE DUNE','Pink frame / rose-gold mirror lens. Strap: pink with white crackle lines. Side patch: frame colour, 974 printed in white.'),

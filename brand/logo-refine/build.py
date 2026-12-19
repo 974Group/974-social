@@ -13,7 +13,7 @@ def svg(v, light=LT, dark=DK, bg=None):
         rb=tx-T*(bot-ty);lb=rb-603
         tail=[(lb,bot),(rb,bot),(tx,ty),(lb+T*(bot-ty),ty)]
     else:  # original slightly different angles
-        tail=[(127,bot),(730,bot),(730+0.4249*(bot-700),700),(127+0.4164*(bot-700),700)]
+        tail=[(127,bot),(730,bot),(730+0.4249*(bot-780),780),(127+0.4164*(bot-780),780)]
     t4=top if v>=1 else 41
     r2=R+G
     xt=C[0]+math.sqrt(r2**2-(C[1]-top)**2); yb=511.5; xb=C[0]+math.sqrt(r2**2-(C[1]-yb)**2)

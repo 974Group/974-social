@@ -115,8 +115,12 @@ def recolour(k):
     out[STRAP]=np.clip(sp*ss,0,1)[STRAP]
     # 974 tab over the supplier label (426-472, 461-485)
     img=Image.fromarray((out*255).astype('uint8'))
-    d=ImageDraw.Draw(img); d.rounded_rectangle([424,458,476,488],radius=3,fill=tab)
-    lg=logo(20,tuple(int(c*255) for c in hx(ink))); img.paste(lg,(450-lg.width//2,463),lg)
+    # factory: this patch keeps the part's own colour (no coloured tab) - only the logo is printed, in grey
+    ring=np.zeros((H,W),bool); ring[450:496,414:486]=True; ring[456:490,422:478]=False
+    pc=np.median(out[ring & FRAME],axis=0) if (ring & FRAME).any() else hx(fcol)
+    d=ImageDraw.Draw(img); d.rounded_rectangle([423,457,477,489],radius=4,fill=tuple(int(c*255) for c in pc))
+    lum=pc.mean(); grey=(150,154,160) if lum<0.55 else (118,122,128)
+    lg=logo(20,grey); img.paste(lg,(450-lg.width//2,463),lg)
     # alpha: product + soft original shadow
     a=np.zeros((H,W),np.float32); a[FG]=1
     a=cv2.GaussianBlur(a,(3,3),0)

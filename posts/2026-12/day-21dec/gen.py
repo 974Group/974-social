@@ -67,9 +67,9 @@ def fa_story():
 def gg_post():
     ink='#2B1A06'
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 70% 30%,#FBF0D2 0%,#F1D79E 55%,#E2BC78 100%)"></div>
-<div class="abs en" style="left:-30px;top:360px;font-weight:900;font-size:330px;line-height:.8;color:rgba(110,70,20,.09);letter-spacing:-12px">GUARDS</div>
+<div class="abs en" style="left:-30px;top:360px;font-weight:900;font-size:330px;line-height:.8;color:rgba(110,70,20,.09);letter-spacing:-12px">2 IN 1</div>
 <img class="abs" src="file://{LB}" style="left:56px;top:56px;height:42px">
-<div class="abs kick" style="right:56px;top:66px;color:#7A5418">974 GUARDS · 2 IN 1</div>
+<div class="abs kick" style="right:56px;top:66px;color:#7A5418">2 IN 1 · YELLOW · PINK</div>
 <div class="abs ar" style="right:56px;top:115px;font-weight:900;font-size:92px;line-height:1.08;color:{ink}">الأصفر يرجع<br><span style="color:#B06D0A">للموسم 🟡</span></div>
 <img class="abs" src="file://{GG}yellow.png" style="left:60px;top:400px;width:860px;transform:rotate(-6deg);filter:drop-shadow(0 30px 30px rgba(90,55,10,.35))">
 <img class="abs" src="file://{GG}pink.png" style="left:420px;top:700px;width:600px;transform:rotate(5deg);filter:drop-shadow(0 26px 26px rgba(90,55,10,.3))">
@@ -86,7 +86,7 @@ def gg_story():
 <div class="pr" style="color:#2B1A06;font-size:30px"><span class="en" style="font-size:78px">209</span> ر.ق</div><div class="old" style="font-size:34px;color:#2B1A06">249</div></div>'''
     body=f'''<div class="abs" style="inset:0;background:#2B1A06"></div>
 <img class="abs" src="file://{LW}" style="left:50%;transform:translateX(-50%);top:40px;height:40px">
-<div class="abs kick c" style="top:250px;color:#E2BC78">974 GUARDS · 2 IN 1</div>
+<div class="abs kick c" style="top:250px;color:#E2BC78">2 IN 1 · YELLOW · PINK</div>
 <div class="abs ar c" style="top:285px;font-weight:900;font-size:80px;color:{ink}">لونين بسعر أقل</div>
 <div class="abs" style="left:50px;right:50px;top:440px;display:flex;gap:24px;direction:rtl">{card('yellow','YELLOW','#F6D774')}{card('pink','PINK','#F4BFCB')}</div>
 <div class="abs c" style="top:1300px"><div class="dm" style="background:#F6D774;color:#2B1A06;font-size:40px">رد بكلمة «نظارة» ونرسل لك الصور 📩</div></div>
@@ -148,7 +148,7 @@ def quiz():
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(120% 70% at 50% 40%,#FBF0D2 0%,#F1D79E 60%,#E2BC78 100%)"></div>
 <img class="abs" src="file://{LB}" style="left:50%;transform:translateX(-50%);top:60px;height:40px">
 <div class="abs ar c" style="top:240px;font-weight:900;font-size:110px;color:#2B1A06">خمن السعر 👀</div>
-<div class="abs kick c" style="top:440px;color:#7A5418">974 GUARDS · YELLOW</div>
+<div class="abs kick c" style="top:440px;color:#7A5418">2 IN 1 · YELLOW</div>
 <img class="abs" src="file://{GG}yellow.png" style="left:90px;top:540px;width:900px;transform:rotate(-6deg);filter:drop-shadow(0 30px 30px rgba(90,55,10,.35))">
 <div class="abs c" style="top:1150px"><div style="display:inline-block;border:4px dashed rgba(43,26,6,.4);border-radius:30px;width:820px;height:420px;padding-top:170px;font-weight:800;font-size:30px;color:rgba(43,26,6,.5);direction:rtl">مكان ستيكر Quiz</div></div>'''
     return doc('#F1D79E','#2B1A06',body,1920,foot=False)

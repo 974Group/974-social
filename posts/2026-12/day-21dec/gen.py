@@ -58,7 +58,7 @@ def fa_story():
 <div class="abs kick c" style="top:250px;color:#9FB3AE">FITBIT AIR · MAGNETIC WOVEN</div>
 <div class="abs ar c" style="top:290px;font-weight:900;font-size:84px;color:{ink}">أي لون يناسبك؟</div>
 <div class="abs" style="left:60px;right:60px;top:450px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">{tiles}</div>
-<div class="abs c" style="top:1290px"><div class="dm" style="background:#F3F1EC;color:#1E2A2A;font-size:40px">رد باسم اللون ونرسل لك الصور 📩</div></div>
+<div class="abs c" style="top:1290px"><div class="dm" style="background:#F3F1EC;color:#1E2A2A;font-size:40px">اطلبه من <span class="en">974group.net</span></div></div>
 <div class="abs ar c" style="top:1400px;font-weight:800;font-size:34px;color:#C9D6D2"><span class="en">89</span> ر.ق · يتسكر بالمغناطيس</div>'''
     extra='.t{background:rgba(255,255,255,.06);border-radius:26px;height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.t img{height:290px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.4))}.t i{font-style:normal;font-weight:700;font-size:20px;color:#C9D6D2;letter-spacing:1px}'
     return doc('#1E2A2A',ink,body,1920,pf_ink=ink,extra=extra)
@@ -89,7 +89,7 @@ def gg_story():
 <div class="abs kick c" style="top:250px;color:#E2BC78">2 IN 1 · YELLOW · PINK</div>
 <div class="abs ar c" style="top:285px;font-weight:900;font-size:80px;color:{ink}">لونين بسعر أقل</div>
 <div class="abs" style="left:50px;right:50px;top:440px;display:flex;gap:24px;direction:rtl">{card('yellow','YELLOW','#F6D774')}{card('pink','PINK','#F4BFCB')}</div>
-<div class="abs c" style="top:1300px"><div class="dm" style="background:#F6D774;color:#2B1A06;font-size:40px">رد بكلمة «نظارة» ونرسل لك الصور 📩</div></div>
+<div class="abs c" style="top:1300px"><div class="dm" style="background:#F6D774;color:#2B1A06;font-size:40px">اطلبها من <span class="en">974group.net</span></div></div>
 <div class="abs ar c" style="top:1410px;font-weight:700;font-size:30px;color:#E2BC78">باقي <span class="en">24</span> أصفر و <span class="en">9</span> وردي</div>'''
     extra='.cd{flex:1;border-radius:34px;height:800px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.cd img{width:440px;transform:rotate(-8deg);filter:drop-shadow(0 20px 20px rgba(60,30,0,.35));margin-bottom:30px}.nm{font-weight:700;letter-spacing:6px;font-size:24px;color:#2B1A06}'
     return doc('#2B1A06',ink,body,1920,pf_ink=ink,extra=extra)

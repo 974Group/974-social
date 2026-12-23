@@ -100,7 +100,24 @@ def lu_story():
     return G.doc('#232B3D','#fff',body,pf_ink='#fff',extra=CSS+'''.dt{width:54px;height:54px;border-radius:50%;background:#fff;color:#1B2233;font-family:Poppins;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 9px rgba(255,255,255,.25);flex:none}
 .cd{flex:1;background:rgba(255,255,255,.1);border-radius:26px;padding:20px 10px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:27px;text-align:center;color:#fff}''')
 
+# ---------- 14:30 Photochromic story: no spare lens needed, icy tones ----------
+def ph_story():
+    G.STORY=True
+    A=R+'posts/2026-11/goggles-guide/cut/photochromic.png'
+    snow=''.join(f'<div class="abs" style="left:{(i*197)%1060}px;top:{(i*311)%1500+60}px;width:{5+i%4*3}px;height:{5+i%4*3}px;border-radius:50%;background:#fff;opacity:{.45+i%3*.2}"></div>' for i in range(34))
+    chip=lambda t:f'<span class="chip" style="background:#fff;color:#10202E">{t}</span>'
+    body=f'''<div class="abs" style="inset:0;background:linear-gradient(180deg,#8FB6D3 0%,#C9DFEC 48%,#F3F8FB 74%,#DCE8F0 100%)"></div>{snow}<!--/bk-->
+<img class="abs" src="file://{G.LB}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
+<div class="abs kick" style="left:0;right:0;text-align:center;top:92px;color:#1F4A68">PHOTOCHROMIC EDITION</div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:128px;font-size:98px;color:#10202E">لا تشيل<br><span style="color:#1F5F8B">عدسة ثانية</span></div>
+<div class="abs" style="left:215px;top:958px;width:660px;height:46px;border-radius:50%;background:rgba(16,32,46,.35);filter:blur(22px)"></div>
+<img class="abs" src="file://{A}" style="left:105px;top:405px;width:870px">
+<div class="abs" style="left:0;right:0;top:1030px;display:flex;justify-content:center;gap:16px;direction:rtl">{chip('تغمق بروحها في الشمس')}{chip('ضد الضباب')}</div>
+<div class="abs" style="left:0;right:0;top:1112px;display:flex;justify-content:center;align-items:center;gap:30px;direction:rtl">
+ <div class="price" style="color:#10202E"><b>349</b> ر.ق</div>{G.cta('اطلبها من <span class="en">974group.net</span>','#10202E','#fff')}</div>'''
+    return G.doc('#C9DFEC','#10202E',body,extra=CSS)
+
 if __name__=='__main__':
-    J={'1930-post-cirqa-fabric':(cq_post,1350),'2000-poll-background':(poll,1920),'2030-story-cirqa-fabric':(cq_story,1920),'2130-post-lusail':(lu_post,1350),'2230-story-lusail':(lu_story,1920)}
+    J={'1430-story-photochromic':(ph_story,1920),'1930-post-cirqa-fabric':(cq_post,1350),'2000-poll-background':(poll,1920),'2030-story-cirqa-fabric':(cq_story,1920),'2130-post-lusail':(lu_post,1350),'2230-story-lusail':(lu_story,1920)}
     for k in (sys.argv[1:] or J):
         G.shot(k,J[k][0](),J[k][1])

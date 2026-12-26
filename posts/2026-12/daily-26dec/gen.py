@@ -128,9 +128,45 @@ def me_story():
  <span class="chip en" style="background:#E2C27A;color:#16120E;font-weight:700">Whoop 5.0 · MG</span></div>'''
     return G.doc('#16120E','#fff',body,pf_ink='#fff',extra=CSS)
 
+
+# ---------- 18:30 Fitbit Air croc-embossed leather post (NEW, replaces CIRQA magnetic, owner 26 Dec) ----------
+CR=R+'products/fitbit-croc-leather/'
+CR7=[('grey','Grey'),('pink','Pink'),('plum','Plum'),('green','Green'),('navy','Navy'),('black','Black'),('brown','Brown')]
+def cr_post():
+    G.STORY=False
+    SH='filter:drop-shadow(0 30px 26px rgba(0,0,0,.45))'
+    row=''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><img src="file://{CR}{k}-cut.png" style="height:108px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))"><i class="en" style="font-style:normal;font-weight:700;font-size:17px;letter-spacing:2px;color:#E9DCC6">{n.upper()}</i></div>' for k,n in CR7)
+    body=f"""<div class="abs" style="inset:0;background:radial-gradient(70% 55% at 50% 48%,#2E5440 0%,#1C3829 60%,#11241A 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LW}" style="left:56px;top:56px;height:44px">
+<div class="abs en" style="right:56px;top:56px;background:#E9DCC6;color:#11241A;border-radius:30px;padding:6px 20px;font-weight:700;font-size:18px;letter-spacing:4px">NEW · FITBIT AIR</div>
+<div class="abs h" style="right:56px;top:112px;font-size:84px;color:#fff">جلد طبيعي..<br><span style="color:#E9DCC6">بنقشة التمساح</span></div>
+<div class="abs h" style="right:56px;top:325px;font-size:29px;font-weight:700;color:#BFD3C4">سير لـ <span class="en">Fitbit Air</span> · لمعة الكروك من برا وجلد بيج ناعم من داخل</div>
+<img class="abs" src="file://{CR}brown-cut.png" style="left:90px;top:415px;height:420px;transform:rotate(-9deg);{SH}">
+<img class="abs" src="file://{CR}black-cut.png" style="left:700px;top:415px;height:420px;transform:rotate(9deg);{SH}">
+<img class="abs" src="file://{CR}green-cut.png" style="left:375px;top:395px;height:470px;{SH}">
+<div class="abs" style="left:46px;right:46px;top:905px;display:flex;justify-content:space-between">{row}</div>
+<div class="abs" style="left:56px;right:56px;top:1090px;display:flex;align-items:center;justify-content:space-between;direction:rtl">
+ <div class="price" style="color:#fff"><b>179</b> ر.ق</div>{G.cta('اختار لونك','#E9DCC6','#11241A')}</div>"""
+    return G.doc('#1C3829','#fff',body,pf_ink='#fff',extra=CSS)
+
+# ---------- 19:00 croc story: new on the site, texture close-up on cream ----------
+def cr_story():
+    G.STORY=True
+    chip=lambda t:f'<span class="chip" style="background:#3A2216;color:#F4ECDF">{t}</span>'
+    body=f"""<div class="abs" style="inset:0;background:radial-gradient(75% 48% at 50% 45%,#FBF6EE 0%,#EFE4D3 65%,#E2D3BC 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LB}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
+<div class="abs" style="left:0;right:0;top:90px;display:flex;justify-content:center"><span class="chip" style="background:#3A2216;color:#F4ECDF;font-size:26px">جديد في الموقع</span></div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:160px;font-size:86px;color:#3A2216">لمسة جلد..<br><span style="color:#8A5235">تبيّن من بعيد</span></div>
+<div class="abs" style="left:100px;top:420px;width:880px;height:560px;border-radius:44px;overflow:hidden;background:#F6EFE4;box-shadow:0 30px 60px rgba(58,34,22,.18)">
+ <img src="file://{CR}brown-cut.png" style="position:absolute;height:1500px;left:-120px;top:-210px"></div>
+<div class="abs" style="left:0;right:0;top:1010px;display:flex;justify-content:center;gap:14px;direction:rtl">{chip('جلد طبيعي')}{chip('نقشة تمساح')}{chip('7 ألوان')}</div>
+<div class="abs" style="left:0;right:0;top:1100px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
+ <div class="h" style="font-size:34px;color:#3A2216">سير <span class="en">Fitbit Air</span> جلد كروك</div><div class="price" style="color:#3A2216"><b style="font-size:74px">179</b> ر.ق</div></div>"""
+    return G.doc('#EFE4D3','#3A2216',body,extra=CSS)
+
 if __name__=='__main__':
     J={'1100-post-fitbit-nylon':(ny_post,1350),'1200-story-fitbit-nylon':(ny_story,1920),
-       '1830-post-cirqa-magnetic':(cq_post,1350),'1900-story-cirqa-magnetic':(cq_story,1920),
+       '1830-post-cirqa-magnetic':(cq_post,1350),'1900-story-cirqa-magnetic':(cq_story,1920),'1830-post-fitbit-croc':(cr_post,1350),'1900-story-fitbit-croc':(cr_story,1920),
        '2000-poll-background':(poll,1920),'2030-post-mesh':(me_post,1350),'2130-story-mesh':(me_story,1920)}
     for k in (sys.argv[1:] or J):
         G.shot(k,J[k][0](),J[k][1])

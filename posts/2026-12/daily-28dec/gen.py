@@ -25,7 +25,7 @@ def wp_post():
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(80% 55% at 50% 52%,#F4F8FC 0%,#DCE7F1 60%,#C8D8E8 100%)"></div><!--/bk-->
 <img class="abs" src="file://{G.LB}" style="left:56px;top:56px;height:44px">
 <div class="abs kick" style="right:50px;top:66px;color:#2F6FB0">WHOOP 5.0 · MG · WATERPROOF</div>
-<div class="abs h" style="right:56px;top:112px;font-size:92px;color:#14263A">سير <span class="en">Whoop</span><br><span style="color:#2F6FB0">مقاوم للمويه</span></div>
+<div class="abs h" style="right:56px;top:112px;font-size:92px;color:#14263A">سير <span class="en">Whoop</span><br><span style="color:#2F6FB0">مقاوم للماي</span></div>
 <div class="abs h" style="right:56px;left:56px;top:345px;font-size:30px;font-weight:700;color:#3E5670">للتمرين والعرق والأيام الحارة · قفل معدن · سير فقط بدون الجهاز</div>
 <div class="abs" style="left:56px;right:56px;top:415px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">{cells}</div>
 <div class="abs" style="left:56px;right:56px;top:1088px;display:flex;align-items:center;justify-content:space-between;direction:rtl">
@@ -44,26 +44,26 @@ def wp_story():
 <div class="abs en" style="left:90px;width:430px;text-align:center;top:990px;font-weight:700;font-size:22px;letter-spacing:4px;color:#C2557F">PINK</div>
 <div class="abs en" style="left:560px;width:430px;text-align:center;top:990px;font-weight:700;font-size:22px;letter-spacing:4px;color:#3C78B8">LIGHT BLUE</div>
 <div class="abs" style="left:0;right:0;top:1065px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
- <div class="h" style="font-size:34px;color:#2A2238">سير <span class="en">Whoop 5.0</span> مقاوم للمويه</div><div class="price" style="color:#2A2238"><b style="font-size:74px">109</b> ر.ق</div></div>'''
+ <div class="h" style="font-size:34px;color:#2A2238">سير <span class="en">Whoop 5.0</span> مقاوم للماي</div><div class="price" style="color:#2A2238"><b style="font-size:74px">109</b> ر.ق</div></div>'''
     return G.doc('#F3F1F6','#2A2238',body,extra=CSS)
 
 # ---------- 19:00 Garmin CIRQA magnetic: hero + numbered features (layout 7), charcoal with orange glow ----------
 CQ10=[('black','Black'),('white','White'),('starlight','Beige'),('grey','Grey'),('dark-blue','Navy'),('wine-red','Maroon'),('pink','Pink'),('orange','Orange'),('lime','Lime'),('army-green','Army green')]
 def cq_post():
     G.STORY=False
-    feat=lambda n,t:f'<div style="display:flex;align-items:center;gap:18px;direction:rtl"><span class="en" style="width:64px;height:64px;border-radius:50%;background:#F08A2C;color:#1A1714;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center;flex:none">{n}</span><span style="font-weight:800;font-size:34px;color:#fff;line-height:1.25">{t}</span></div>'
+    feat=lambda n,t:f'<div style="display:flex;align-items:center;gap:18px;direction:rtl"><span class="en" style="width:64px;height:64px;border-radius:50%;background:#C2475E;color:#fff;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center;flex:none">{n}</span><span style="font-weight:800;font-size:34px;color:#fff;line-height:1.25">{t}</span></div>'
     row=''.join(f'<img src="file://{CQ}{k}-cut.png" style="width:92px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))">' for k,_ in CQ10)
-    body=f'''<div class="abs" style="inset:0;background:radial-gradient(55% 45% at 30% 48%,#5A3A22 0%,#2B231D 55%,#1A1714 100%)"></div><!--/bk-->
+    body=f'''<div class="abs" style="inset:0;background:radial-gradient(55% 45% at 30% 48%,#5E1A2A 0%,#2E1218 55%,#1A0C10 100%)"></div><!--/bk-->
 <img class="abs" src="file://{G.LW}" style="left:56px;top:56px;height:44px">
-<div class="abs kick" style="right:50px;top:66px;color:#F08A2C">GARMIN CIRQA · MAGNETIC</div>
-<div class="abs h" style="right:56px;top:112px;font-size:88px;color:#fff">سير <span class="en">CIRQA</span><br><span style="color:#F08A2C">المغناطيسي</span></div>
-<img class="abs" src="file://{CQ}orange-cut.png" style="left:10px;top:330px;width:540px;filter:drop-shadow(0 40px 34px rgba(0,0,0,.55))">
+<div class="abs kick" style="right:50px;top:66px;color:#E07A8C">GARMIN CIRQA · MAGNETIC</div>
+<div class="abs h" style="right:56px;top:112px;font-size:88px;color:#fff">سير <span class="en">CIRQA</span><br><span style="color:#E07A8C">المغناطيسي</span></div>
+<img class="abs" src="file://{CQ}wine-red-cut.png" style="left:10px;top:330px;width:540px;filter:drop-shadow(0 40px 34px rgba(0,0,0,.55))">
 <div class="abs" style="right:56px;top:420px;width:470px;display:flex;flex-direction:column;gap:34px">{feat(1,'بدون قفل..<br>يتسكر بالمغناطيس')}{feat(2,'يتضبط على<br>أي معصم بثانية')}{feat(3,'ما يتأثر بالعرق<br>وتغسله بسهولة')}</div>
 <div class="abs" style="left:40px;right:40px;top:910px;display:flex;justify-content:space-between">{row}</div>
-<div class="abs h" style="left:0;right:0;text-align:center;top:1012px;font-size:28px;font-weight:700;color:#CDBFB2">سيليكون ناعم · 10 ألوان · سير فقط بدون الجهاز</div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:1012px;font-size:28px;font-weight:700;color:#D8BCC2">سيليكون ناعم · 10 ألوان · سير فقط بدون الجهاز</div>
 <div class="abs" style="left:56px;right:56px;top:1080px;display:flex;align-items:center;justify-content:space-between;direction:rtl">
- <div class="price" style="color:#fff"><b>99</b> ر.ق</div>{G.cta('اختار لونك','#F08A2C','#1A1714')}</div>'''
-    return G.doc('#1A1714','#fff',body,pf_ink='#fff',extra=CSS+'.pf{bottom:22px!important}')
+ <div class="price" style="color:#fff"><b>99</b> ر.ق</div>{G.cta('اختار لونك','#C2475E','#fff')}</div>'''
+    return G.doc('#1A0C10','#fff',body,pf_ink='#fff',extra=CSS+'.pf{bottom:22px!important}')
 
 # ---------- 20:30 CIRQA story: all 10 colours with names, light ----------
 def cq_story():
@@ -71,11 +71,11 @@ def cq_story():
     cells=''.join(f'<div class="c"><img src="file://{CQ}{k}-cut.png"><i class="en">{n.upper()}</i></div>' for k,n in CQ10)
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(75% 50% at 50% 50%,#FBF7F2 0%,#EEE6DC 100%)"></div><!--/bk-->
 <img class="abs" src="file://{G.LB}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
-<div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:90px;color:#1E1A16">10 ألوان..<br><span style="color:#E2701F">نفس السعر</span></div>
-<div class="abs" style="left:60px;right:60px;top:345px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px">{cells}</div>
-<div class="abs" style="left:0;right:0;top:1010px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
+<div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:96px;color:#1E1A16">10 ألوان</div>
+<div class="abs" style="left:60px;right:60px;top:250px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px">{cells}</div>
+<div class="abs" style="left:0;right:0;top:930px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
  <div class="h" style="font-size:34px;color:#1E1A16">سير <span class="en">Garmin CIRQA</span> المغناطيسي</div><div class="price" style="color:#1E1A16"><b style="font-size:74px">99</b> ر.ق</div></div>
-<div class="abs h" style="left:0;right:0;text-align:center;top:1110px;font-size:30px;font-weight:800;color:#8A6A4F">اطلبه من <span class="en">974group.net</span></div>'''
+<div class="abs h" style="left:0;right:0;text-align:center;top:1030px;font-size:30px;font-weight:800;color:#8A6A4F">اطلبه من <span class="en">974group.net</span></div>'''
     return G.doc('#EEE6DC','#1E1A16',body,extra=CSS+'''.c{background:#fff;border-radius:26px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(40,30,20,.07)}
 .c img{width:160px;filter:drop-shadow(0 10px 10px rgba(40,30,20,.22))}.c i{font-style:normal;font-weight:700;font-size:14px;letter-spacing:2px;color:#6B5A4B}''')
 
@@ -104,7 +104,7 @@ def wc_post():
 <div class="abs h" style="right:56px;top:112px;font-size:96px;color:#fff;direction:rtl">سير <span class="en">Who Cares</span><br><span style="color:#D9B46A">بطباعة <bdi class="en">3D</bdi> بارزة</span></div>
 <img class="abs" src="file://{WC}white-blue-cut.png" style="left:120px;top:385px;height:470px;transform:rotate(-10deg);filter:drop-shadow(0 30px 26px rgba(0,0,0,.5))">
 <img class="abs" src="file://{WC}navy-white-cut.png" style="left:470px;top:370px;height:520px;filter:drop-shadow(0 36px 30px rgba(0,0,0,.55))">
-<div class="abs h" style="right:56px;left:56px;top:905px;font-size:29px;font-weight:700;color:#C9D2E4">سير قماش ناعم · الطباعة تحسها بإصبعك · سير فقط بدون الجهاز</div>
+<div class="abs h" style="right:56px;left:56px;top:905px;font-size:29px;font-weight:700;color:#C9D2E4">سير قماش ناعم · لـ <span class="en">Whoop 5.0</span> و <span class="en">MG</span> · سير فقط بدون الجهاز</div>
 <div class="abs" style="left:60px;right:60px;top:960px;display:flex;justify-content:space-between">{row}</div>
 <div class="abs" style="left:56px;right:56px;top:1135px;display:flex;align-items:center;justify-content:space-between;direction:rtl">
  <div class="price" style="color:#fff"><b style="color:#D9B46A">159</b> ر.ق</div>{G.cta('اختار لونك','#D9B46A','#0A0F1C')}</div>'''
@@ -115,16 +115,16 @@ def wc_story():
     G.STORY=True
     body=f'''<div class="abs" style="inset:0;background:radial-gradient(70% 45% at 50% 45%,#FBF7EF 0%,#EFE6D4 70%,#E4D7BE 100%)"></div><!--/bk-->
 <img class="abs" src="file://{G.LB}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
-<div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:90px;color:#1B2440">طباعة بارزة..<br><span style="color:#A9823C">تحسها بإصبعك</span></div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:90px;color:#1B2440">سير <span class="en">Who Cares</span><br><span style="color:#A9823C">طباعة <bdi class="en">3D</bdi> بارزة</span></div>
 <div class="abs" style="left:110px;top:350px;width:860px;height:620px;border-radius:44px;overflow:hidden;background:radial-gradient(70% 70% at 50% 50%,#2A3656 0%,#141C30 100%);box-shadow:0 30px 60px rgba(27,36,64,.25)">
  <img src="file://{WC}navy-white-cut.png" style="position:absolute;height:1150px;left:-220px;top:-90px"></div>
-<div class="abs h" style="left:0;right:0;text-align:center;top:1000px;font-size:32px;font-weight:700;color:#4A4F63">سير <span class="en">Who Cares</span> لـ <span class="en">Whoop 5.0</span> و <span class="en">MG</span> · 6 ألوان</div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:1000px;font-size:32px;font-weight:700;color:#4A4F63">لـ <span class="en">Whoop 5.0</span> و <span class="en">MG</span> · 6 ألوان</div>
 <div class="abs" style="left:0;right:0;top:1070px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
  <span class="chip en" style="background:#1B2440;color:#F3E9D2;font-weight:700">3D PRINT</span><div class="price" style="color:#1B2440"><b style="font-size:74px">159</b> ر.ق</div></div>'''
     return G.doc('#EFE6D4','#1B2440',body,extra=CSS)
 
 if __name__=='__main__':
-    J={'1000-post-whoop-waterproof':(wp_post,1350),'1100-story-whoop-waterproof':(wp_story,1920),
+    J={'1130-post-whoop-waterproof':(wp_post,1350),'1200-story-whoop-waterproof':(wp_story,1920),
        '1900-post-cirqa-magnetic':(cq_post,1350),'2000-poll-background-cirqa':(poll,1920),'2030-story-cirqa-magnetic':(cq_story,1920),
        '2100-post-who-cares':(wc_post,1350),'2200-story-who-cares':(wc_story,1920)}
     for k in (sys.argv[1:] or J):

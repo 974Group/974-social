@@ -73,7 +73,7 @@ def cp_story():
 <img class="abs" src="file://{G.LW}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
 <div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:84px;color:#fff">زيركون<br><span style="color:#E2C08A">على قاعدة نحاس</span></div>
 <div class="abs" style="left:110px;top:345px;width:860px;height:620px;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.4)">
- <img src="file://{CP}gold-crystal-wave.jpg" style="position:absolute;width:1300px;left:-253px;top:-356px"></div>
+ <img src="file://{CP}gold-crystal-wave.jpg" style="position:absolute;width:870px;left:-4px;top:-147px"></div>
 <div class="abs en" style="left:0;right:0;text-align:center;top:990px;font-weight:700;font-size:22px;letter-spacing:5px;color:#E2C08A">GOLD · CRYSTAL WAVE</div>
 <div class="abs" style="left:0;right:0;top:1050px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
  <div class="h" style="font-size:34px;color:#fff">اطلبها من <span class="en">974group.net</span></div><div class="price" style="color:#fff"><b style="font-size:74px;color:#E2C08A">199</b> ر.ق</div></div>'''

@@ -137,9 +137,81 @@ body{width:1080px;height:1920px;background:#E8DCC5}</style></head><body>
 <div class="abs kick" style="left:0;right:0;top:1540px;text-align:center;color:#8A7A60;font-size:19px">WHOOP 5.0 · MG · SOFT FABRIC</div>
 </body></html>'''
 
+# ===== v2 (owner 1 Jan 12:05: no sunglasses and no cards today, new designs) =====
+CQ10=[('wine-red','MAROON','#7A1730'),('black','BLACK','#1E1E1E'),('white','WHITE','#BDBDBD'),('starlight','BEIGE','#CDBB9A'),('grey','GREY','#8C8C8C'),
+      ('dark-blue','NAVY','#22345C'),('pink','PINK','#D9A9B4'),('orange','ORANGE','#E2742C'),('lime','LIME','#B8CC2E'),('army-green','ARMY GREEN','#6E7A55')]
+# ---------- 14:15 CIRQA magnetic: maroon hero big, black + army green behind, colour list on the right; soft blush-stone studio ----------
+def cq_post():
+    G.STORY=False
+    sh='filter:drop-shadow(0 30px 26px rgba(80,20,35,.30))'
+    lst=''.join(f'<div style="display:flex;align-items:center;gap:14px;direction:ltr;justify-content:flex-end"><i class="lab" style="font-style:normal;color:#4A2A32;font-size:16px;letter-spacing:3px">{n}</i><span style="width:26px;height:26px;border-radius:13px;background:{c};box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)"></span></div>' for k,n,c in CQ10)
+    body=f"""<div class="abs" style="inset:0;background:radial-gradient(45% 40% at 38% 55%,#FFF6F4 0%,rgba(255,246,244,0) 100%),radial-gradient(80% 60% at 50% 50%,#F1E4E2 0%,#E4D1CF 60%,#D2BBB9 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LB}" style="left:56px;top:56px;height:44px">
+<div class="abs kick" style="right:50px;top:66px;color:#7A1730">GARMIN CIRQA · MAGNETIC</div>
+<div class="abs h" style="right:56px;top:112px;font-size:96px;color:#2A1016">سير <span class="en">CIRQA</span><br><span style="color:#7A1730">المغناطيسي</span></div>
+<div class="abs h" style="right:56px;left:56px;top:372px;font-size:30px;font-weight:700;color:#5A3A42">بدون قفل · يتسكر بالمغناطيس · 10 ألوان · سير فقط بدون الجهاز</div>
+<img class="abs" src="file://{S}cq-army-green.png" style="left:370px;top:480px;height:400px;{sh};z-index:1">
+<img class="abs" src="file://{S}cq-black.png" style="left:40px;top:500px;height:400px;{sh};z-index:1">
+<img class="abs" src="file://{S}cq-wine-red.png" style="left:170px;top:460px;height:580px;{sh};z-index:2">
+<div class="abs" style="right:60px;top:480px;display:flex;flex-direction:column;gap:15px;z-index:3">{lst}</div>
+<div class="abs" style="left:56px;right:56px;top:1100px;display:flex;align-items:center;justify-content:space-between;direction:rtl">
+ <div class="price" style="color:#2A1016"><b>99</b> ر.ق</div>{G.cta('اختار لونك','#7A1730','#fff')}</div>"""
+    return G.doc('#E4D1CF','#2A1016',body,extra=CSS+'.pf{bottom:16px!important}')
+
+# ---------- 15:15 CIRQA story: 10 bands in a ring around the price, deep wine glow ----------
+def cq_story():
+    G.STORY=True
+    import math
+    ring=''
+    for i,(k,n,c) in enumerate(CQ10):
+        a=-math.pi/2+i*2*math.pi/10; x=540+330*math.cos(a)-65; y=690+330*math.sin(a)-86
+        ring+=f'<img class="abs" src="file://{S}cq-{k}.png" style="left:{x:.0f}px;top:{y:.0f}px;height:172px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.45))">'
+    body=f"""<div class="abs" style="inset:0;background:radial-gradient(55% 35% at 50% 45%,#5A1A2C 0%,#33101B 60%,#1C080E 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LW}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
+<div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:82px;color:#fff">10 ألوان</div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:205px;font-size:32px;font-weight:700;color:#F0C9D2">سير <span class="en">Garmin CIRQA</span> المغناطيسي</div>
+{ring}
+<div class="abs" style="left:0;right:0;top:640px;text-align:center"><div class="price" style="color:#fff;margin-top:20px"><b style="font-size:110px">99</b> ر.ق</div></div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:1130px;font-size:34px;color:#fff">اطلبه من <span class="en">974group.net</span></div>"""
+    return G.doc('#33101B','#fff',body,pf_ink='#fff',extra=CSS)
+
+# ---------- 17:30 Whoop waterproof: black hero with the 974 buckle + orange, grey, blue behind; cool slate-to-aqua studio ----------
+def wp_post():
+    G.STORY=False
+    sh='filter:drop-shadow(0 30px 26px rgba(10,30,45,.40))'
+    body=f"""<div class="abs" style="inset:0;background:radial-gradient(45% 38% at 45% 55%,#5E8A9C 0%,rgba(94,138,156,0) 100%),radial-gradient(85% 65% at 50% 50%,#2E4A58 0%,#1B2E38 60%,#101C23 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LW}" style="left:56px;top:56px;height:44px">
+<div class="abs kick" style="right:50px;top:66px;color:#8FD3E8">WHOOP 5.0 · MG · WATERPROOF</div>
+<div class="abs h" style="right:56px;top:112px;font-size:96px;color:#fff">سير <span class="en">Whoop</span><br><span style="color:#8FD3E8">مقاوم للماي</span></div>
+<div class="abs h" style="right:56px;left:56px;top:372px;font-size:30px;font-weight:700;color:#C4DCE5">للتمرين والعرق والأيام الحارة · قفل معدن · سير فقط بدون الجهاز</div>
+<img class="abs" src="file://{S}wp-orange.png" style="left:50px;top:500px;width:300px;{sh};z-index:1">
+<img class="abs" src="file://{S}wp-blue.png" style="left:730px;top:500px;width:300px;{sh};z-index:1">
+<img class="abs" src="file://{S}wp-grey.png" style="left:590px;top:590px;width:320px;{sh};z-index:2">
+<img class="abs" src="file://{S}wp-black.png" style="left:290px;top:480px;width:440px;{sh};z-index:3">
+<div class="abs" style="left:0;right:0;top:1030px;display:flex;justify-content:center;gap:60px;direction:ltr">
+ <span class="lab" style="color:#E2742C">ORANGE</span><span class="lab" style="color:#fff">BLACK</span><span class="lab" style="color:#C9CED2">GREY</span><span class="lab" style="color:#6F97E8">BLUE</span></div>
+<div class="abs" style="left:56px;right:56px;top:1100px;display:flex;align-items:center;justify-content:space-between;direction:rtl">
+ <div class="price" style="color:#fff"><span style="font-size:34px">من</span> <b>99</b> ر.ق</div>{G.cta('اختار لونك','#8FD3E8','#101C23')}</div>"""
+    return G.doc('#1B2E38','#fff',body,pf_ink='#fff',extra=CSS+'.pf{bottom:16px!important}')
+
+# ---------- 18:30 waterproof story: big orange band + 3 numbered uses, light aqua ----------
+def wp_story():
+    G.STORY=True
+    it=lambda n,t:f'<div style="display:flex;align-items:center;gap:22px;direction:rtl"><div style="width:58px;height:58px;border-radius:29px;display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:900;font-size:28px;background:#E2742C;color:#fff;flex:none">{n}</div><div class="h" style="font-size:40px;font-weight:800;color:#13262F">{t}</div></div>'
+    body=f"""<div class="abs" style="inset:0;background:radial-gradient(60% 40% at 50% 40%,#FFFFFF 0%,#E3F1F5 50%,#C6DFE7 100%)"></div><!--/bk-->
+<img class="abs" src="file://{G.LB}" style="left:50%;transform:translateX(-50%);top:20px;height:50px">
+<div class="abs h" style="left:0;right:0;text-align:center;top:92px;font-size:82px;color:#13262F">مقاوم للماي</div>
+<div class="abs h" style="left:0;right:0;text-align:center;top:205px;font-size:32px;font-weight:700;color:#3F5A66">سير <span class="en">Whoop 5.0</span> و <span class="en">MG</span></div>
+<img class="abs" src="file://{S}wp-orange.png" style="left:50%;transform:translateX(-50%);top:290px;width:470px;filter:drop-shadow(0 30px 30px rgba(20,60,80,.30))">
+<div class="abs" style="left:250px;right:150px;top:880px;display:flex;flex-direction:column;gap:22px">
+ {it('1','للتمرين')}{it('2','للعرق')}{it('3','للأيام الحارة')}</div>
+<div class="abs" style="left:0;right:0;top:1130px;display:flex;justify-content:center;align-items:center;gap:26px;direction:rtl">
+ <div class="h" style="font-size:34px;color:#13262F">اطلبه من <span class="en">974group.net</span></div><div class="price" style="color:#13262F"><span style="font-size:30px">من</span> <b style="font-size:74px;color:#E2742C">99</b> ر.ق</div></div>"""
+    return G.doc('#E3F1F5','#13262F',body,extra=CSS)
+
 if __name__=='__main__':
-    J={'1415-post-playing-cards':(pc_post,1350),'1515-story-playing-cards':(pc_story,1920),
-       '1730-post-sunglasses-f26':(sun_post,1350),'1830-story-sunglasses-f26':(sun_story,1920),
+    J={'1415-post-cirqa-magnetic':(cq_post,1350),'1515-story-cirqa-magnetic':(cq_story,1920),
+       '1730-post-whoop-waterproof':(wp_post,1350),'1830-story-whoop-waterproof':(wp_story,1920),
        '2000-poll-background-buckle':(poll,1920),
        '2030-post-whoop-soft-fabric':(sf_post,1350),'2200-story-whoop-soft-fabric':(sf_story,1920)}
     for k in (sys.argv[1:] or J):
